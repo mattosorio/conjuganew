@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-thumb{background:#E2D2B8;border-radius:8px;border:3px solid #FBF3E8}
+  ::-webkit-scrollbar-track{background:transparent}
+  @keyframes cj-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  @keyframes cj-pop{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+  @keyframes cj-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes cj-blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  input::placeholder,textarea::placeholder{color:#C9BBA8}
+  html.cj-dark,html.cj-dark body{background:#1E1915}
+  html.cj-dark ::-webkit-scrollbar-thumb{background:#4A3F35;border-color:#1E1915}
+  html.cj-dark input::placeholder,html.cj-dark textarea::placeholder{color:#6F6153}
+  [data-theme="dark"]{--cream:#1E1915 !important;--cream2:#2A231D !important;--card:#26201B !important;--ink:#F1E6D8 !important;--ink2:#C9B8A5 !important;--ink3:#978673 !important;--line:#3A3129 !important;--line2:#4A3F35 !important;--terra:#E8765B !important;--terra-d:#F29A82 !important;--terra-soft:#3D2620 !important;--gold:#E9B447 !important;--gold-d:#F0C66A !important;--gold-soft:#3A2F1A !important;--sage:#93B56F !important;--sage-d:#AFCB8C !important;--sage-soft:#26301C !important;--blue:#82A9C8 !important;--blue-d:#A7C6DE !important;--blue-soft:#1F2B35 !important;--rose:#E08C8E !important;--solid:#4A3E34 !important;--solid2:#5E5043 !important;--hero-a:#2B221C !important;--hero-b:#33241E !important;--glow:#2A1F18 !important;--gold-line:#5A4724 !important;--sage-line:#3E5030 !important;--blue-line:#34495A !important;--track:rgba(255,255,255,.08) !important;color-scheme:dark}
+</style>
+</helmet>
+<div data-theme="{{ theme }}" style="--blue-d:#3D6A8C;--solid:#3D3128;--solid2:#5A4B3E;--hero-a:#FFF4EA;--hero-b:#FBE6DA;--glow:#FCEFE0;--gold-line:var(--gold-line);--sage-line:var(--sage-line);--blue-line:var(--blue-line);--track:rgba(255,255,255,.6);--cream:#FBF3E8;--cream2:#F4E7D4;--card:#FFFCF6;--ink:#3D3128;--ink2:#7A6A5C;--ink3:#AD9C88;--line:#ECDFCB;--line2:#E2D2B8;--terra:#E0664B;--terra-d:#C2553D;--terra-soft:#FBE3DB;--gold:#E6A82E;--gold-d:#B07D14;--gold-soft:#FBEDD0;--sage:#7FA15C;--sage-d:#5E7E3E;--sage-soft:#E8F0D9;--blue:#6E97B8;--blue-soft:#E0EAF2;--rose:#D9787A;min-height:100vh;background:radial-gradient(120% 80% at 80% -10%,var(--glow) 0%,var(--cream) 55%);font-family:Nunito,system-ui,sans-serif;color:var(--ink);padding:0 0 80px">
+
+  <sc-if value="{{ notLoaded }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:14px;color:var(--ink3)">
+      <div style="width:54px;height:54px;border-radius:16px;background:var(--terra);animation:cj-float 1.6s ease-in-out infinite;box-shadow:0 10px 24px rgba(224,102,75,.3)"></div>
+      <div style="font-family:Fredoka,sans-serif;font-size:18px;color:var(--ink2)">conjuga…</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ loaded }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width:1080px;margin:0 auto;padding:0 20px">
+
+    <!-- HEADER -->
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0 14px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:13px">
+        <div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(150deg,var(--terra),#E88A4D);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:26px;box-shadow:0 8px 18px rgba(224,102,75,.28)">C</div>
+        <div>
+          <div style="font-family:Fredoka,sans-serif;font-weight:600;font-size:25px;color:var(--ink);line-height:1">conjuga</div>
+          <div style="font-size:11.5px;color:var(--ink3);font-weight:700;letter-spacing:.04em;text-transform:uppercase">{{ tr.tagline }}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+        <button onClick="{{ onTheme }}" title="{{ themeTitle }}" style="width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:17px;cursor:pointer;transition:transform .15s" style-hover="transform:rotate(-15deg) scale(1.06)">{{ themeIcon }}</button>
+        <div title="{{ tr.langToggleTitle }}" style="display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px">
+          <button onClick="{{ onLangEs }}" style="border:none;border-radius:9px;padding:6px 11px;font-family:Nunito;font-weight:900;font-size:12.5px;cursor:pointer;background:{{ langEsBg }};color:{{ langEsFg }}">ES</button>
+          <button onClick="{{ onLangEn }}" style="border:none;border-radius:9px;padding:6px 11px;font-family:Nunito;font-weight:900;font-size:12.5px;cursor:pointer;background:{{ langEnBg }};color:{{ langEnFg }}">EN</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 13px">
+          <div style="width:30px;height:30px;border-radius:9px;background:var(--gold-soft);color:var(--gold-d);display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:14px">{{ level }}</div>
+          <div style="min-width:88px">
+            <div style="font-size:10.5px;color:var(--ink3);font-weight:800;text-transform:uppercase;letter-spacing:.05em">{{ tr.level }} {{ level }}</div>
+            <div style="height:7px;background:var(--cream2);border-radius:6px;margin-top:3px;overflow:hidden"><div style="height:100%;width:{{ levelPct }}%;background:linear-gradient(90deg,var(--gold),#F0C24E);border-radius:6px;transition:width .5s ease"></div></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-weight:800;font-size:14px;color:var(--ink2)"><span style="font-size:15px">🔥</span>{{ bestStreak }}</div>
+      </div>
+    </header>
+
+    <!-- TAB NAV -->
+    <nav style="display:flex;gap:7px;overflow-x:auto;padding:2px 2px 16px;scrollbar-width:none">
+      <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="9">
+        <button onClick="{{ tb.onClick }}" style="flex:none;border:1.5px solid {{ tb.bd }};background:{{ tb.bg }};color:{{ tb.fg }};border-radius:12px;padding:9px 15px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:all .12s" style-hover="transform:translateY(-1px)">{{ tb.label }}</button>
+      </sc-for>
+    </nav>
+
+    <!-- ===================== TAB: CONJUGAR ===================== -->
+    <sc-if value="{{ isConjugar }}" hint-placeholder-val="{{ true }}">
+
+      <!-- board -->
+      <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:22px;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;flex-wrap:wrap;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+          <div style="flex:1;min-width:240px">
+            <div style="font-family:Fredoka,sans-serif;font-size:27px;font-weight:600;color:var(--ink);line-height:1.1">{{ greeting }} {{ tr.heroTitle }}</div>
+            <div style="color:var(--ink2);font-size:15px;margin-top:7px;max-width:470px;line-height:1.5">{{ tr.heroBody }}</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--ink2);font-weight:700;flex-wrap:wrap">
+              <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:4px;background:var(--sage);display:inline-block"></span>{{ masteredCount }} {{ tr.mastered }}</span>
+              <span style="opacity:.4">·</span>
+              <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:4px;background:var(--gold);display:inline-block"></span>{{ learningCount }} {{ tr.learning }}</span>
+              <span style="opacity:.4">·</span>
+              <span style="color:var(--ink3)">{{ overallPct }}% {{ tr.ofTotal }}</span>
+            </div>
+          </div>
+          <button onClick="{{ onStartRound }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:16px;padding:16px 26px;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;cursor:pointer;box-shadow:0 12px 26px rgba(224,102,75,.34);transition:transform .14s ease,box-shadow .14s ease;white-space:nowrap" style-hover="transform:translateY(-3px);box-shadow:0 18px 34px rgba(224,102,75,.4)" style-active="transform:translateY(0)">{{ tr.quickRound }}</button>
+        </div>
+
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:18px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between">
+            <div style="position:relative;flex:1;min-width:200px;max-width:320px">
+              <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:15px">⌕</span>
+              <input value="{{ search }}" onChange="{{ onSearch }}" placeholder="{{ tr.searchPh }}" autoComplete="off" style="width:100%;padding:10px 13px 10px 32px;border-radius:12px;border:1.5px solid var(--line2);background:var(--cream);color:var(--ink);font-family:Nunito;font-size:14px;font-weight:600;outline:none">
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+              <span style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-right:2px">{{ tr.order }}</span>
+              <sc-for list="{{ sortChips }}" as="c" hint-placeholder-count="3">
+                <button onClick="{{ c.onClick }}" style="border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};border-radius:10px;padding:7px 12px;font-family:Nunito;font-weight:800;font-size:12.5px;cursor:pointer;transition:all .12s">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="height:1px;background:var(--line);margin:14px 0"></div>
+          <div style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">
+            <div style="flex:1;min-width:240px">
+              <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">{{ tr.tensesLabel }}</div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <sc-for list="{{ tenseChips }}" as="t" hint-placeholder-count="6">
+                  <button onClick="{{ t.onToggle }}" title="{{ t.desc }}" style="border:1.5px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};border-radius:11px;padding:8px 13px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:7px"><span style="width:8px;height:8px;border-radius:50%;background:{{ t.dot }}"></span>{{ t.label }}<sc-if value="{{ t.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:2px 6px;background:{{ t.noteBg }};color:{{ t.noteFg }}">{{ t.note }}</span></sc-if></button>
+                </sc-for>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">{{ tr.statusLabel }}</div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <sc-for list="{{ filterChips }}" as="f" hint-placeholder-count="5">
+                  <button onClick="{{ f.onClick }}" style="border:1.5px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:11px;padding:8px 13px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;transition:all .12s">{{ f.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">{{ tr.nonPersonalLabel }}</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <sc-for list="{{ extraChips }}" as="x" hint-placeholder-count="2">
+                <button onClick="{{ x.onToggle }}" style="border:1.5px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};border-radius:11px;padding:8px 13px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;transition:all .12s">{{ x.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">{{ vosTitle }}</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button onClick="{{ vosChip.onClick }}" aria-pressed="{{ vos }}" style="border:1.5px solid {{ vosChip.bd }};background:{{ vosChip.bg }};color:{{ vosChip.fg }};border-radius:11px;padding:8px 13px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;transition:all .12s">{{ vosChip.label }}</button>
+              <span style="font-size:12.5px;font-weight:700;color:var(--ink3);max-width:520px;line-height:1.4">{{ vosNote }}</span>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">{{ tr.typeLabel }}</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <sc-for list="{{ typeChips }}" as="tc" hint-placeholder-count="5">
+                <button onClick="{{ tc.onClick }}" style="border:1.5px solid {{ tc.bd }};background:{{ tc.bg }};color:{{ tc.fg }};border-radius:11px;padding:8px 13px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:7px">
+                  <sc-if value="{{ tc.hasDot }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ tc.dot }}"></span></sc-if>{{ tc.label }}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:Fredoka,sans-serif;font-size:16px;color:var(--ink2)">{{ tr.showing }} <span style="color:var(--terra-d);font-weight:600">{{ shownCount }}</span> {{ tr.verbsWord }}</div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:800;color:var(--ink2)">
+            <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:15px;height:15px;border-radius:5px;background:var(--card);border:1.5px solid var(--line2);display:inline-block"></span>{{ tr.legendNew }}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:15px;height:15px;border-radius:5px;background:var(--gold-soft);border:1.5px solid var(--gold-line);display:inline-block"></span>{{ tr.legendLearning }}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:15px;height:15px;border-radius:5px;background:var(--sage-soft);border:1.5px solid var(--sage-line);display:inline-block"></span>{{ tr.legendMastered }}</span>
+          </div>
+        </div>
+
+        <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+        
+        <sc-if value="{{ canExpand }}" hint-placeholder-val="{{ false }}">
+          <div style="overflow:auto;max-height:64vh;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 14px 34px rgba(61,49,40,.06)">
+          <table style="border-collapse:separate;border-spacing:0;width:auto;min-width:420px;margin:0 auto">
+            <thead>
+              <tr>
+                <th style="position: sticky; top: 0; left: 0; z-index: 6; background: var(--cream2); text-align: left; padding: 13px 16px; width: 552px; min-width: 230px; font-family: Nunito; font-weight: 900; font-size: 12px; color: var(--ink2); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--line2); height: 57px">{{ tr.verbCol }}</th>
+                <sc-for list="{{ cols }}" as="col" hint-placeholder-count="1">
+                  <th style="position:sticky;top:0;z-index:4;background:var(--cream2);padding:9px 10px;width:170px;min-width:150px;border-bottom:1px solid var(--line2);border-left:1px solid var(--line)">
+                    <div style="font-family:Nunito;font-weight:900;color:var(--ink);font-size:13px">{{ col.label }}</div>
+                    <div style="font-size:10px;color:var(--ink3);font-weight:700;font-style:italic">{{ col.desc }}</div>
+                    <sc-if value="{{ col.hasNote }}" hint-placeholder-val="{{ false }}"><div style="display:inline-block;margin-top:3px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:2px 6px;background:{{ col.noteBg }};color:{{ col.noteFg }}">{{ col.note }}</div></sc-if>
+                  </th>
+                </sc-for>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="row" hint-placeholder-count="6">
+                <tr>
+                  <td style="position: sticky; left: 0; z-index: 3; background: var(--card); padding: 8px 14px; border-top: 1px solid var(--line); vertical-align: top; width: 894px; height: 115px">
+                    <div style="display:flex;align-items:flex-start;gap:9px;padding-top:4px">
+                      <button onClick="{{ row.onStar }}" title="★" style="border:none;background:transparent;cursor:pointer;font-size:17px;color:{{ row.starColor }};line-height:1;padding:2px;transition:transform .12s" style-hover="transform:scale(1.25)">{{ row.star }}</button>
+                      <div>
+                        <div style="font-family:Nunito;font-weight:800;color:var(--ink);font-size:14.5px">{{ row.verb }}</div>
+                        <div style="font-size:11px;color:var(--ink3);font-weight:600">{{ row.en }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="1">
+                    <td style="padding: 5px 4px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); vertical-align: top; width: 897px; height: 89px">
+                      <button onClick="{{ cell.onClick }}" title="{{ cell.title }}" style="position:relative;width:100%;min-width:142px;border-radius:11px;border:1.5px solid {{ cell.bd }};background:{{ cell.bg }};cursor:pointer;font-family:Nunito;text-align:left;padding:7px 9px 7px 10px;transition:transform .12s ease,box-shadow .12s ease" style-hover="transform:translateY(-2px);box-shadow:0 7px 15px rgba(61,49,40,.16)">
+                        <span style="position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:{{ cell.dot }}"></span>
+                        <sc-for list="{{ cell.forms }}" as="ff" hint-placeholder-count="6">
+                          <span style="display:flex;gap:6px;align-items:baseline;padding:0.5px 0">
+                            <span style="font-size:9.5px;color:var(--ink3);font-weight:800;width:27px;text-align:right;flex:none">{{ ff.p }}</span>
+                            <span style="font-size:12px;font-weight:800;color:{{ cell.fg }}">{{ ff.f }}</span>
+                          <sc-if value="{{ ff.fNeg }}" hint-placeholder-val="{{ false }}">
+                            <span style="font-size:10.5px;font-weight:700;color:var(--ink3);font-style:italic">{{ ff.fNeg }}</span>
+                          </sc-if>
+                          </span>
+                        </sc-for>
+                      </button>
+                    </td>
+                  </sc-for>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div><div style="display:flex;justify-content:center;margin-top:14px">
+            <button onClick="{{ onToggleAll }}" style="background:var(--card);border:1.5px solid var(--line2);color:var(--ink2);border-radius:13px;padding:11px 22px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer;transition:transform .12s,box-shadow .12s" style-hover="transform:translateY(-2px);box-shadow:0 8px 18px rgba(61,49,40,.1)">{{ expandLabel }}</button>
+          </div>
+        </sc-if>
+        </sc-if>
+        <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:50px 20px;background:var(--card);border:1px dashed var(--line2);border-radius:20px;color:var(--ink3)">
+            <div style="font-family:Fredoka,sans-serif;font-size:19px;color:var(--ink2)">{{ tr.noVerbs }}</div>
+            <div style="font-size:14px;margin-top:6px">{{ tr.noVerbsHint }}</div>
+          </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+      <!-- drill -->
+      <sc-if value="{{ isDrill }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:640px;margin:0 auto">
+        <button onClick="{{ onBack }}" style="border:none;background:transparent;color:var(--ink2);font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;padding:6px 2px;margin-bottom:6px">{{ tr.back }}</button>
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(61,49,40,.09)">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap">
+            <div>
+              <div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:Fredoka,sans-serif;font-size:30px;font-weight:600;color:var(--ink)">{{ dVerb }}</span><span style="font-size:15px;color:var(--ink3);font-weight:600">{{ dEn }}</span></div>
+              <div style="display:inline-flex;align-items:center;gap:7px;margin-top:8px;background:var(--terra-soft);color:var(--terra-d);border-radius:9px;padding:5px 11px;font-weight:800;font-size:13px">{{ dTenseLabel }} <span style="opacity:.6;font-style:italic;font-weight:600">{{ dTenseDesc }}</span></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+                <sc-for list="{{ dTenseChips }}" as="dt" hint-placeholder-count="7">
+                  <button onClick="{{ dt.onClick }}" style="border:1.5px solid {{ dt.bd }};background:{{ dt.bg }};color:{{ dt.fg }};border-radius:9px;padding:5px 10px;font-family:Nunito;font-weight:800;font-size:11.5px;cursor:pointer">{{ dt.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+              <div style="display:flex;gap:3px;font-size:20px;line-height:1">
+                <sc-for list="{{ hearts }}" as="h" hint-placeholder-count="3"><span style="color:{{ h.col }}">{{ h.ch }}</span></sc-for>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;color:var(--ink2)">
+                <span style="display:inline-flex;align-items:center;gap:5px">🔥 {{ streak }}</span>
+                <span style="display:inline-flex;align-items:center;gap:5px;color:var(--ink3)">⏱ {{ elapsedFmt }}</span>
+              </div>
+            </div>
+          </div>
+          <div style="height:1px;background:var(--line);margin:18px 0 6px"></div>
+          <sc-for list="{{ drillRows }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)">
+              <div style="width:92px;text-align:right;color:var(--ink2);font-weight:800;font-size:14px;flex:none">{{ r.pronoun }}</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <sc-if value="{{ isImperativoDrill }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:10px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em">{{ tr.modeAfirm }}</div>
+                </sc-if>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <input id="cj-inp-{{ r.idx }}" value="{{ r.value }}" onChange="{{ r.onInput }}" onKeyDown="{{ r.onKey }}" onFocus="{{ r.onFocus }}" disabled="{{ r.disabled }}" placeholder="…" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" style="width:190px;padding:10px 14px;border-radius:12px;border:2px solid {{ r.bd }};background:{{ r.bg }};color:{{ r.fg }};font-family:Nunito;font-size:16px;font-weight:800;outline:none;transition:border-color .15s,background .15s,color .15s;animation:{{ r.anim }}">
+                  <button onClick="{{ r.onCloze }}" title="{{ tr.clozeBtnTitle }}" style="flex:none;border:1.5px dashed var(--line2);background:transparent;color:var(--ink3);border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:14px;line-height:1;transition:all .12s" style-hover="border-color:var(--gold);color:var(--gold-d);background:var(--gold-soft)">✏️</button>
+                  <button onClick="{{ r.onMic }}" title="{{ tr.micTitle }}" style="flex:none;border:1.5px solid {{ r.micBd }};background:{{ r.micBg }};color:{{ r.micFg }};border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:14px;line-height:1;transition:all .12s">{{ r.micIcon }}</button>
+                  <div style="font-size:13.5px;font-weight:800;color:{{ r.noteColor }};min-width:110px">{{ r.note }}</div>
+                </div>
+                <sc-if value="{{ r.neg }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:10px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-top:6px">{{ tr.modeNeg }}</div>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <input value="{{ r.neg.value }}" onChange="{{ r.neg.onInput }}" onKeyDown="{{ r.neg.onKey }}" onFocus="{{ r.neg.onFocus }}" disabled="{{ r.neg.disabled }}" placeholder="no …" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" style="width:190px;padding:10px 14px;border-radius:12px;border:2px solid {{ r.neg.bd }};background:{{ r.neg.bg }};color:{{ r.neg.fg }};font-family:Nunito;font-size:16px;font-weight:800;outline:none;transition:border-color .15s,background .15s,color .15s;animation:{{ r.neg.anim }}">
+                    <button onClick="{{ r.neg.onMic }}" title="{{ tr.micTitle }}" style="flex:none;border:1.5px solid {{ r.neg.micBd }};background:{{ r.neg.micBg }};color:{{ r.neg.micFg }};border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:14px;line-height:1;transition:all .12s">{{ r.neg.micIcon }}</button>
+                    <div style="font-size:13.5px;font-weight:800;color:{{ r.neg.noteColor }};min-width:110px">{{ r.neg.note }}</div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:20px;flex-wrap:wrap">
+            <button onClick="{{ onCheckAll }}" style="flex:1;min-width:130px;background:linear-gradient(135deg,var(--sage),#90AE6A);color:#fff;border:none;border-radius:13px;padding:13px 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 9px 20px rgba(127,161,92,.3);transition:transform .12s" style-hover="transform:translateY(-2px)">{{ tr.checkAll }}</button>
+            <button onClick="{{ onHint }}" style="background:var(--gold-soft);color:var(--gold-d);border:1.5px solid var(--gold-line);border-radius:13px;padding:13px 16px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s" style-hover="transform:translateY(-2px)">{{ tr.hintBtn }}</button>
+            <button onClick="{{ onReveal }}" style="background:var(--blue-soft);color:var(--blue-d);border:1.5px solid var(--blue-line);border-radius:13px;padding:13px 16px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;transition:transform .12s" style-hover="transform:translateY(-2px)">{{ tr.reveal }}</button>
+          </div>
+          <div style="text-align:center;margin-top:13px;font-size:12.5px;color:var(--ink3);font-weight:700">{{ tr.pressEnter }} <span style="background:var(--cream2);padding:1px 7px;border-radius:6px;font-weight:800">Enter</span> {{ tr.toCheck }} · {{ resolvedCount }}/{{ dTotal }} {{ tr.solved }}</div>
+          <sc-if value="{{ noVoiceOn }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;margin-top:8px;font-size:12px;color:var(--ink3);font-weight:600">{{ tr.noVoice }}</div>
+          </sc-if>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- cloze -->
+      <sc-if value="{{ isCloze }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:640px;margin:0 auto">
+        <button onClick="{{ onClozeBack }}" style="border:none;background:transparent;color:var(--ink2);font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;padding:6px 2px;margin-bottom:6px">{{ tr.backToDrill }}</button>
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(61,49,40,.09)">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;color:var(--ink)">{{ tr.clozeTitle }}</span>
+            <span style="background:var(--terra-soft);color:var(--terra-d);border-radius:9px;padding:5px 11px;font-weight:800;font-size:13px">{{ czMeta }}</span>
+          </div>
+          <div style="color:var(--ink2);font-size:14px;font-weight:700;margin-top:8px">{{ tr.clozeIntro }}</div>
+          <sc-if value="{{ czBusy }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:10px;padding:30px 4px;color:var(--ink3);font-weight:800;font-size:14px">
+              <span style="display:inline-flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--terra);animation:cj-blink 1.2s infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--gold);animation:cj-blink 1.2s .2s infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--sage);animation:cj-blink 1.2s .4s infinite"></span></span>
+              {{ tr.clozeBusy }}
+            </div>
+          </sc-if>
+          <sc-if value="{{ czFallback }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--gold-soft);color:var(--gold-d);border-radius:11px;padding:9px 13px;font-weight:700;font-size:13px;margin-top:12px">{{ tr.clozeFallback }}</div>
+          </sc-if>
+          <sc-for list="{{ czItems }}" as="z" hint-placeholder-count="3">
+            <div style="padding:15px 2px 13px;border-bottom:1px solid var(--line)">
+              <div style="font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.5">{{ z.text }}</div>
+              <div style="font-size:12.5px;color:var(--ink3);font-weight:600;font-style:italic;margin-top:3px">{{ z.en }}</div>
+              <div style="display:flex;align-items:center;gap:11px;margin-top:9px">
+                <input id="cj-cz-{{ z.idx }}" value="{{ z.value }}" onChange="{{ z.onInput }}" onKeyDown="{{ z.onKey }}" disabled="{{ z.disabled }}" placeholder="…" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck="false" style="width:200px;padding:9px 14px;border-radius:12px;border:2px solid {{ z.bd }};background:{{ z.bg }};color:{{ z.fg }};font-family:Nunito;font-size:15px;font-weight:800;outline:none;animation:{{ z.anim }}">
+                <div style="font-size:13.5px;font-weight:800;color:{{ z.noteColor }}">{{ z.note }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ czRegenOn }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ onClozeRegen }}" style="margin-top:16px;background:var(--gold-soft);color:var(--gold-d);border:1.5px solid var(--gold-line);border-radius:13px;padding:12px 16px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer">{{ tr.clozeRegen }}</button>
+          </sc-if>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- recap -->
+      <sc-if value="{{ isRecap }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:560px;margin:0 auto">
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 22px 50px rgba(61,49,40,.1);text-align:center">
+          <div style="font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;color:var(--ink);line-height:1.2">{{ recapMsg }}</div>
+          <div style="color:var(--ink3);font-size:14px;font-weight:700;margin-top:5px">{{ recap.verb }} · {{ recap.tenseLabel }}</div>
+          <div style="font-family:Fredoka,sans-serif;font-size:58px;font-weight:600;color:var(--terra);margin:14px 0 4px;line-height:1">{{ recapBig }}</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px 0 4px">
+            <div style="background:var(--gold-soft);color:var(--gold-d);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px">+{{ recap.xp }} XP</div>
+            <div style="background:var(--cream2);color:var(--ink2);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px">⏱ {{ recapTimeFmt }}</div>
+            <div style="background:var(--terra-soft);color:var(--terra-d);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px">🔥 {{ tr.streakWord }} {{ recap.streak }}</div>
+          </div>
+          <div style="background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:8px 14px;margin-top:18px;text-align:left">
+            <sc-for list="{{ recapAnswers }}" as="a" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:11px;padding:7px 6px;border-bottom:1px solid var(--line);background:{{ a.rowBg }};border-radius:8px">
+                <span style="width:18px;text-align:center;font-weight:900;color:{{ a.markColor }}">{{ a.mark }}</span>
+                <span style="width:90px;color:var(--ink2);font-weight:700;font-size:13px">{{ a.pronoun }}</span>
+                <span style="font-weight:800;color:var(--ink);font-size:15px">{{ a.answer }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ showAddTrouble }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ onAddTrouble }}" style="margin-top:16px;background:transparent;border:1.5px dashed var(--gold-line);color:var(--gold-d);border-radius:13px;padding:11px 16px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer;width:100%">{{ tr.addToList }}</button>
+          </sc-if>
+          <sc-if value="{{ troubleAdded }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:16px;color:var(--sage-d);font-weight:800;font-size:13.5px">{{ tr.inList }}</div>
+          </sc-if>
+          <div style="display:flex;gap:9px;margin-top:20px;flex-wrap:wrap">
+            <button onClick="{{ onAgain }}" style="flex:1;min-width:120px;background:var(--cream2);color:var(--ink);border:none;border-radius:13px;padding:13px;font-family:Nunito;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .12s" style-hover="transform:translateY(-2px)">{{ tr.again }}</button>
+            <button onClick="{{ onNextVerb }}" style="flex:1;min-width:120px;background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:13px;padding:13px;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 9px 20px rgba(224,102,75,.3);transition:transform .12s" style-hover="transform:translateY(-2px)">{{ tr.nextVerb }}</button>
+          </div>
+          <button onClick="{{ onRecapBoard }}" style="margin-top:10px;background:transparent;border:none;color:var(--ink2);font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer">{{ tr.backBoard }}</button>
+        </div>
+      </div>
+      </sc-if>
+
+    </sc-if>
+
+    <!-- ===================== QUIZ TAB INTROS ===================== -->
+    <sc-if value="{{ isArticulosList }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:640px;margin:0 auto">
+        <button onClick="{{ onArtListClose }}" style="border:none;background:transparent;color:var(--ink2);font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;padding:6px 2px;margin-bottom:6px">{{ tr.back }}</button>
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px">
+          <div style="font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;color:var(--ink)">{{ tr.artListTitle }}</div>
+          <sc-if value="{{ myWordsEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="color:var(--ink3);font-size:13.5px;font-weight:600;margin-top:8px">{{ tr.artMyEmpty }}</div>
+          </sc-if>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <sc-for list="{{ myWordChips }}" as="mw" hint-placeholder-count="6">
+              <span style="display:inline-flex;align-items:center;gap:7px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-d);border-radius:11px;padding:7px 7px 7px 12px;font-weight:800;font-size:13.5px">{{ mw.label }}<a href="{{ mw.href }}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-size:12px">↗</a><button onClick="{{ mw.onDel }}" style="border:none;background:rgba(176,125,20,.12);color:var(--gold-d);border-radius:7px;width:20px;height:20px;cursor:pointer;font-size:11px;line-height:1">✕</button></span>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center">
+            <div style="display:flex;background:var(--cream);border:1.5px solid var(--line2);border-radius:11px;padding:3px;gap:2px">
+              <button onClick="{{ onArtElSel }}" style="border:none;border-radius:8px;padding:7px 12px;font-family:Nunito;font-weight:900;font-size:13px;cursor:pointer;background:{{ artElBg }};color:{{ artElFg }}">el</button>
+              <button onClick="{{ onArtLaSel }}" style="border:none;border-radius:8px;padding:7px 12px;font-family:Nunito;font-weight:900;font-size:13px;cursor:pointer;background:{{ artLaBg }};color:{{ artLaFg }}">la</button>
+            </div>
+            <input value="{{ artInput }}" onChange="{{ onArtInput }}" onKeyDown="{{ onArtInputKey }}" placeholder="{{ tr.artAddPh }}" autoComplete="off" style="flex:1;min-width:150px;max-width:240px;padding:10px 13px;border-radius:11px;border:1.5px solid var(--line2);background:var(--cream);color:var(--ink);font-family:Nunito;font-size:14px;font-weight:700;outline:none">
+            <button onClick="{{ onArtAdd }}" style="background:var(--solid);color:#fff;border:none;border-radius:11px;padding:10px 18px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer">{{ tr.artAddBtn }}</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isArticulosMain }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.artTitle }}</div>
+            <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:520px;line-height:1.5">{{ tr.artBody }}</div>
+          </div>
+          <button onClick="{{ onArtGen }}" disabled="{{ artBusy }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:0 10px 22px rgba(224,102,75,.3);white-space:nowrap;opacity:{{ artBtnOpacity }}">{{ artGenLabel }}</button>
+        </div>
+        <sc-if value="{{ artMsgOn }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--gold-soft);color:var(--gold-d);border-radius:11px;padding:9px 13px;font-weight:700;font-size:13px;margin-top:12px;display:inline-block">{{ artMsg }}</div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPreposiciones }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.prepTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.prepBody }}</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:14px">
+          <sc-for list="{{ prepChips }}" as="pc" hint-placeholder-count="3">
+            <button onClick="{{ pc.onClick }}" style="border:1.5px solid {{ pc.bd }};background:{{ pc.bg }};color:{{ pc.fg }};border-radius:11px;padding:9px 15px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .12s">{{ pc.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAlgun }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.algTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.algBody }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSerEstar }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.seTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.seBody }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isNormas }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.normTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.normBody }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPerifrasis }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.periTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.periBody }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isImpPron }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.impTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.impBody }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPronombres }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.proTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.proBody }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isExamen }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.exTitle }}</div>
+            <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:520px;line-height:1.5">{{ tr.exBody }}</div>
+          </div>
+          <sc-if value="{{ examStartOn }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button onClick="{{ onExamStart }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:16px;padding:16px 26px;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;cursor:pointer;box-shadow:0 12px 26px rgba(224,102,75,.34);white-space:nowrap;transition:transform .14s" style-hover="transform:translateY(-3px)">{{ tr.exStart }}</button>
+              <button onClick="{{ onExamStartAI }}" disabled="{{ quizBusy }}" style="background:transparent;border:1.5px dashed var(--terra);color:var(--terra-d);border-radius:16px;padding:16px 22px;font-family:Nunito;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap;opacity:{{ examGenOpacity }}">{{ examGenLabel }}</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- rules card (shared) -->
+    <sc-if value="{{ rulesOn }}" hint-placeholder-val="{{ false }}">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:16px">
+        <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">{{ tr.rules }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+          <sc-for list="{{ rulesList }}" as="rl" hint-placeholder-count="4">
+            <div style="background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px">
+              <div style="font-weight:900;color:var(--terra-d);font-size:14px">{{ rl.t }}</div>
+              <div style="color:var(--ink2);font-size:13px;font-weight:600;margin-top:4px;line-height:1.45">{{ rl.d }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- quiz card (shared) -->
+    <sc-if value="{{ quizOn }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:640px;margin:18px auto 0">
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(61,49,40,.09)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span style="background:var(--terra-soft);color:var(--terra-d);border-radius:9px;padding:5px 11px;font-weight:800;font-size:12.5px">{{ quizPoolLabel }}</span>
+            <div style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px;color:var(--ink2)">
+              <span>{{ quizProgress }}</span>
+              <span style="color:var(--sage-d)">✓ {{ quizScore }}</span>
+            </div>
+          </div>
+          <sc-if value="{{ quizGenOn }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ onQuizGen }}" disabled="{{ quizBusy }}" style="margin-top:10px;background:transparent;border:1.5px dashed var(--terra);color:var(--terra-d);border-radius:11px;padding:7px 13px;font-family:Nunito;font-weight:800;font-size:12.5px;cursor:pointer;opacity:{{ quizGenOpacity }}">{{ quizGenLabel }}</button>
+          </sc-if>
+          <div style="height:6px;background:var(--cream2);border-radius:6px;margin-top:12px;overflow:hidden"><div style="height:100%;width:{{ quizPct }}%;background:linear-gradient(90deg,var(--terra),#E8814B);border-radius:6px;transition:width .4s ease"></div></div>
+          <div style="font-family:Fredoka,sans-serif;font-size:24px;font-weight:500;color:var(--ink);margin-top:20px;line-height:1.4">{{ quizQ }}</div>
+          <sc-if value="{{ quizHasSub }}" hint-placeholder-val="{{ false }}">
+            <div style="color:var(--ink3);font-size:13.5px;font-weight:700;font-style:italic;margin-top:4px">{{ quizSub }}</div>
+          </sc-if>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px">
+            <sc-for list="{{ quizOptions }}" as="op" hint-placeholder-count="4">
+              <button onClick="{{ op.onClick }}" disabled="{{ op.disabled }}" style="border:2px solid {{ op.bd }};background:{{ op.bg }};color:{{ op.fg }};border-radius:13px;padding:12px 20px;font-family:Nunito;font-weight:800;font-size:16px;cursor:pointer;transition:all .13s;min-width:76px;animation:{{ op.anim }}" style-hover="transform:translateY(-2px)">{{ op.label }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ quizAnswered }}" hint-placeholder-val="{{ false }}">
+            <div style="background:{{ quizFbBg }};border-radius:14px;padding:13px 16px;margin-top:16px">
+              <div style="font-weight:900;font-size:14.5px;color:{{ quizFbColor }}">{{ quizFeedback }}</div>
+              <sc-if value="{{ quizHasExplain }}" hint-placeholder-val="{{ false }}">
+                <div style="color:var(--ink2);font-size:13.5px;font-weight:600;margin-top:4px;line-height:1.45">{{ quizExplain }}</div>
+              </sc-if>
+              <sc-if value="{{ quizLinkOn }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap">
+                  <a href="{{ quizLinkHref }}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800;font-size:13px;text-decoration:none">{{ tr.artSeeDict }}</a>
+                  <button onClick="{{ onQuizStar }}" style="border:1.5px dashed var(--gold-line);background:transparent;color:var(--gold-d);border-radius:10px;padding:6px 12px;font-family:Nunito;font-weight:800;font-size:12.5px;cursor:pointer">{{ quizStarLabel }}</button>
+                </div>
+              </sc-if>
+            </div>
+            <button onClick="{{ onQuizNext }}" style="margin-top:16px;width:100%;background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:13px;padding:13px;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 9px 20px rgba(224,102,75,.3);transition:transform .12s" style-hover="transform:translateY(-2px)">{{ quizNextLabel }}</button>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- quiz done (shared) -->
+    <sc-if value="{{ quizDoneOn }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:560px;margin:18px auto 0">
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 22px 50px rgba(61,49,40,.1);text-align:center">
+          <div style="font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;color:var(--ink)">{{ quizDoneMsg }}</div>
+          <div style="font-family:Fredoka,sans-serif;font-size:58px;font-weight:600;color:var(--terra);margin:14px 0 4px;line-height:1">{{ quizDoneScore }}</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px 0 4px">
+            <div style="background:var(--gold-soft);color:var(--gold-d);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px">+{{ quizDoneXp }} XP</div>
+          </div>
+          <button onClick="{{ onQuizRetry }}" style="margin-top:18px;width:100%;background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:13px;padding:13px;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 9px 20px rgba(224,102,75,.3)">{{ quizRetryLabel }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- my words preview (articles) -->
+    <sc-if value="{{ isArticulosMain }}" hint-placeholder-val="{{ false }}">
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em">{{ tr.artMyWords }}</div>
+          <sc-if value="{{ myWordsPreviewOn }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ onArtListOpen }}" style="border:none;background:transparent;color:var(--terra-d);font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer">{{ artViewAllLabel }}</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{ myWordsEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="color:var(--ink3);font-size:13.5px;font-weight:600;margin-top:8px">{{ tr.artMyEmpty }}</div>
+        </sc-if>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <sc-for list="{{ myWordChipsPreview }}" as="mw" hint-placeholder-count="3">
+            <span style="display:inline-flex;align-items:center;gap:7px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-d);border-radius:11px;padding:7px 7px 7px 12px;font-weight:800;font-size:13.5px">{{ mw.label }}<a href="{{ mw.href }}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-size:12px">↗</a><button onClick="{{ mw.onDel }}" style="border:none;background:rgba(176,125,20,.12);color:var(--gold-d);border-radius:7px;width:20px;height:20px;cursor:pointer;font-size:11px;line-height:1">✕</button></span>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center">
+          <div style="display:flex;background:var(--cream);border:1.5px solid var(--line2);border-radius:11px;padding:3px;gap:2px">
+            <button onClick="{{ onArtElSel }}" style="border:none;border-radius:8px;padding:7px 12px;font-family:Nunito;font-weight:900;font-size:13px;cursor:pointer;background:{{ artElBg }};color:{{ artElFg }}">el</button>
+            <button onClick="{{ onArtLaSel }}" style="border:none;border-radius:8px;padding:7px 12px;font-family:Nunito;font-weight:900;font-size:13px;cursor:pointer;background:{{ artLaBg }};color:{{ artLaFg }}">la</button>
+          </div>
+          <input value="{{ artInput }}" onChange="{{ onArtInput }}" onKeyDown="{{ onArtInputKey }}" placeholder="{{ tr.artAddPh }}" autoComplete="off" style="flex:1;min-width:150px;max-width:240px;padding:10px 13px;border-radius:11px;border:1.5px solid var(--line2);background:var(--cream);color:var(--ink);font-family:Nunito;font-size:14px;font-weight:700;outline:none">
+          <button onClick="{{ onArtAdd }}" style="background:var(--solid);color:#fff;border:none;border-radius:11px;padding:10px 18px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer">{{ tr.artAddBtn }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== TAB: MAPAS DE CONJUGACIÓN ===================== -->
+    <sc-if value="{{ isMapas }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink);line-height:1.1">{{ tr.mapTitle }}</div>
+        <div style="color:var(--ink2);font-size:15px;margin-top:7px;max-width:560px;line-height:1.5">{{ tr.mapBody }}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+          <button onClick="{{ vosChip.onClick }}" aria-pressed="{{ vos }}" style="border:1.5px solid {{ vosChip.bd }};background:{{ vosChip.bg }};color:{{ vosChip.fg }};border-radius:11px;padding:8px 13px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer">{{ vosChip.label }}</button>
+          <span style="font-size:12.5px;font-weight:700;color:var(--ink3);max-width:520px;line-height:1.4">{{ vosNote }}</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:18px">
+        <sc-for list="{{ mapCards }}" as="mc" hint-placeholder-count="9">
+          <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 10px 26px rgba(61,49,40,.06);display:flex;flex-direction:column">
+            <div style="padding:14px 16px 12px;border-bottom:1px solid var(--line);background:{{ mc.headBg }}">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span style="width:10px;height:10px;border-radius:50%;background:{{ mc.color }};flex:none"></span>
+                <span style="font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;color:var(--ink);line-height:1.1">{{ mc.label }}</span>
+                <sc-if value="{{ mc.hasNote }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:3px 7px;background:{{ mc.noteBg }};color:{{ mc.noteFg }}">{{ mc.note }}</span>
+                </sc-if>
+              </div>
+              <div style="font-size:11px;color:var(--ink3);font-weight:700;font-style:italic;margin-top:3px">{{ mc.desc }}</div>
+              <div style="font-size:12px;color:var(--ink2);font-weight:700;margin-top:8px;line-height:1.4">{{ mc.formation }}</div>
+            </div>
+            <div style="padding:12px 14px 6px;flex:1">
+              <div style="display:grid;grid-template-columns:{{ mc.gridCols }};gap:4px 8px;align-items:baseline">
+                <div style="font-size:9.5px;font-weight:900;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em">{{ tr.mapPerson }}</div>
+                <sc-for list="{{ mc.heads }}" as="hd" hint-placeholder-count="2">
+                  <div style="font-size:10.5px;font-weight:900;color:{{ mc.color }};text-align:center">{{ hd.t }}</div>
+                </sc-for>
+                <sc-for list="{{ mc.rows }}" as="rw" hint-placeholder-count="6">
+                  <div style="display:contents">
+                    <div style="font-size:11px;font-weight:800;color:{{ rw.pc }};white-space:nowrap">{{ rw.p }}</div>
+                    <sc-for list="{{ rw.vals }}" as="cv" hint-placeholder-count="2">
+                      <div style="font-size:13.5px;font-weight:800;color:var(--ink);text-align:center;background:{{ mc.cellBg }};border-radius:7px;padding:4px 6px;white-space:nowrap">{{ cv.v }}</div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="padding:10px 16px 0;font-size:12.5px;font-weight:700;color:var(--ink2);font-style:italic">{{ mc.example }}</div>
+            <div style="padding:3px 16px 0;display:flex;gap:6px;align-items:baseline">
+              <span style="font-size:9.5px;font-weight:900;color:{{ mc.color }};text-transform:uppercase;letter-spacing:.05em;flex:none">en</span>
+              <span style="font-size:12.5px;font-weight:700;color:var(--ink3);font-style:italic">{{ mc.exampleEn }}</span>
+            </div>
+            <sc-if value="{{ mc.hasIrr }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:12px 16px 15px;margin-top:11px;border-top:1px dashed var(--line2)">
+                <div style="font-size:9.5px;font-weight:900;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">{{ tr.irrLabel }} <span style="color:{{ mc.color }}">{{ mc.irrCount }}</span></div>
+                <div style="font-size:11px;font-weight:700;color:var(--ink3);font-style:italic;margin-bottom:7px">{{ tr.irrTapHint }}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px">
+                  <sc-for list="{{ mc.irregulars }}" as="iv" hint-placeholder-count="12">
+                    <button onClick="{{ iv.onClick }}" style="font-family:Nunito;font-size:11.5px;font-weight:800;color:{{ iv.fg }};background:{{ iv.bg }};border:1px solid {{ iv.bd }};border-radius:7px;padding:3px 8px;cursor:pointer;transition:all .12s" style-hover="transform:translateY(-1px)">{{ iv.v }}</button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ mc.irrOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:11px;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:11px 13px">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+                      <div>
+                        <span style="font-family:Fredoka,sans-serif;font-size:16px;font-weight:600;color:{{ mc.color }}">{{ mc.irrPick }}</span>
+                        <span style="font-size:11.5px;font-weight:700;color:var(--ink3);font-style:italic;margin-left:6px">{{ mc.irrPickEn }}</span>
+                      </div>
+                      <button onClick="{{ mc.onIrrClose }}" style="border:none;background:transparent;color:var(--ink3);font-family:Nunito;font-size:15px;font-weight:900;cursor:pointer;line-height:1">×</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin-top:9px;align-items:baseline">
+                      <sc-for list="{{ mc.irrRows }}" as="ir" hint-placeholder-count="6">
+                        <div style="display:contents">
+                          <div style="font-size:11px;font-weight:800;color:var(--ink3);white-space:nowrap">{{ ir.p }}</div>
+                          <div style="font-size:13.5px;font-weight:800;color:{{ ir.c }}">{{ ir.f }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <div style="font-size:11.5px;font-weight:700;color:var(--ink3);font-style:italic;margin-top:8px;line-height:1.4">{{ mc.irrWhy }}</div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===================== TAB: VOCABULARIO ===================== -->
+    <sc-if value="{{ isVocabulario }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.vocTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.vocBody }}</div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <input value="{{ vocTopic }}" onChange="{{ onVocTopic }}" onKeyDown="{{ onVocKey }}" placeholder="{{ tr.vocPh }}" autoComplete="off" style="flex:1;min-width:200px;max-width:380px;padding:12px 15px;border-radius:13px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font-family:Nunito;font-size:15px;font-weight:700;outline:none">
+          <button onClick="{{ onVocGen }}" disabled="{{ vocBusy }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:13px;padding:12px 22px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:0 10px 22px rgba(224,102,75,.3);opacity:{{ vocBtnOpacity }}">{{ tr.vocGen }}</button>
+        </div>
+        <sc-if value="{{ vocMsgOn }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--gold-soft);color:var(--gold-d);border-radius:11px;padding:9px 13px;font-weight:700;font-size:13px;margin-top:12px;display:inline-block">{{ vocMsg }}</div>
+        </sc-if>
+      </div>
+      <sc-if value="{{ vocBusy }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:10px;padding:26px 6px;color:var(--ink3);font-weight:800;font-size:14px">
+          <span style="display:inline-flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:var(--terra);animation:cj-blink 1.2s infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--gold);animation:cj-blink 1.2s .2s infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:var(--sage);animation:cj-blink 1.2s .4s infinite"></span></span>
+          {{ tr.vocBusy }}
+        </div>
+      </sc-if>
+      <sc-if value="{{ vocResultOn }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div style="font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;color:var(--ink);text-transform:capitalize">{{ vocResultTopic }}</div>
+            <button onClick="{{ onVocSave }}" style="background:var(--gold-soft);color:var(--gold-d);border:1.5px solid var(--gold-line);border-radius:11px;padding:9px 15px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer">{{ tr.vocSave }}</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px">
+            <sc-for list="{{ vocItems }}" as="vi" hint-placeholder-count="8">
+              <div style="background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px">
+                <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
+                  <span style="font-weight:900;color:var(--ink);font-size:15.5px">{{ vi.es }}</span>
+                  <a href="{{ vi.href }}" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;font-size:12px;font-weight:800">↗</a>
+                </div>
+                <div style="color:var(--ink2);font-size:13px;font-weight:700">{{ vi.en }}</div>
+                <div style="color:var(--ink3);font-size:12.5px;font-weight:600;font-style:italic;margin-top:5px;line-height:1.4">{{ vi.ej }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+        <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em">{{ tr.vocMyLists }}</div>
+        <sc-if value="{{ vocListsEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="color:var(--ink3);font-size:13.5px;font-weight:600;margin-top:8px">{{ tr.vocEmpty }}</div>
+        </sc-if>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <sc-for list="{{ vocListChips }}" as="vl" hint-placeholder-count="2">
+            <span style="display:inline-flex;align-items:center;gap:9px;background:var(--cream);border:1px solid var(--line2);border-radius:12px;padding:8px 8px 8px 13px;font-weight:800;font-size:13.5px;color:var(--ink)">
+              {{ vl.label }} <span style="color:var(--ink3);font-size:12px">{{ vl.count }}</span>
+              <button onClick="{{ vl.onOpen }}" style="border:none;background:var(--cream2);color:var(--ink2);border-radius:8px;padding:5px 10px;cursor:pointer;font-family:Nunito;font-weight:800;font-size:12px">{{ tr.vocOpen }}</button>
+              <button onClick="{{ vl.onDel }}" style="border:none;background:var(--terra-soft);color:var(--terra-d);border-radius:8px;width:24px;height:24px;cursor:pointer;font-size:11px;line-height:1">✕</button>
+            </span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== TAB: SENTIR / PARECER ===================== -->
+    <sc-if value="{{ isSentir }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.svTitle }}</div>
+            <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.svBody }}</div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button onClick="{{ onSvGen }}" disabled="{{ svBusy }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:0 10px 22px rgba(224,102,75,.3);white-space:nowrap;opacity:{{ svGenOpacity }}">{{ svGenLabel }}</button>
+            <button onClick="{{ onSvReset }}" style="background:var(--card);border:1.5px solid var(--line2);color:var(--ink2);border-radius:14px;padding:13px 18px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">↺ {{ tr.svReset }}</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px">
+          <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px;color:var(--ink2)"><span style="color:var(--sage-d)">✓ {{ svCorrect }}</span> / {{ svTotal }} {{ tr.svScore }}</div>
+          <div style="flex:1;min-width:160px;height:8px;background:var(--track);border-radius:8px;overflow:hidden"><div style="height:100%;width:{{ svPct }}%;background:linear-gradient(90deg,var(--terra),#E8814B);border-radius:8px;transition:width .4s ease"></div></div>
+          <div style="color:var(--ink3);font-weight:800;font-size:13px">{{ svAnswered }} {{ tr.svAnswered }}</div>
+        </div>
+      </div>
+
+      <!-- quick reference -->
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+        <div style="font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px">{{ tr.svRefTitle }}</div>
+        <div style="display:grid;grid-template-columns:minmax(120px,.7fr) minmax(200px,1.4fr) minmax(200px,1.3fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden">
+          <div style="background:var(--cream2);padding:10px 14px;font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em">{{ tr.svColVerb }}</div>
+          <div style="background:var(--cream2);padding:10px 14px;font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em">{{ tr.svColUse }}</div>
+          <div style="background:var(--cream2);padding:10px 14px;font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em">{{ tr.svColEx }}</div>
+          <sc-for list="{{ svRefRows }}" as="rr" hint-placeholder-count="4">
+            <div style="background:var(--card);padding:13px 14px;font-weight:900;font-size:15px;color:var(--terra-d)">{{ rr.v }}</div>
+            <div style="background:var(--card);padding:13px 14px;font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.45">{{ rr.use }}</div>
+            <div style="background:var(--card);padding:13px 14px;font-size:13.5px;line-height:1.45">
+              <div style="font-weight:800;color:var(--ink)">{{ rr.ex }}</div>
+              <div style="color:var(--ink3);font-weight:600;font-style:italic;font-size:12.5px">{{ rr.exEn }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- fill in the blank -->
+      <sc-for list="{{ svFillGroups }}" as="fg" hint-placeholder-count="3">
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+            <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ fg.title }}</div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--ink3)">{{ fg.sub }}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:14px">
+            <sc-for list="{{ fg.items }}" as="it" hint-placeholder-count="10">
+              <div style="background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:13px 15px">
+                <div style="display:flex;gap:9px;align-items:baseline">
+                  <span style="flex:none;width:20px;color:var(--ink3);font-weight:900;font-size:12.5px">{{ it.n }}</span>
+                  <div style="flex:1">
+                    <div style="font-weight:800;color:var(--ink);font-size:15px;line-height:1.45">{{ it.q }}</div>
+                    <div style="color:var(--ink3);font-size:12.5px;font-weight:700;font-style:italic;margin-top:3px">{{ it.hint }}</div>
+                    <div style="display:flex;gap:7px;margin-top:9px">
+                      <input value="{{ it.value }}" onChange="{{ it.onChange }}" onKeyDown="{{ it.onKey }}" disabled="{{ it.disabled }}" autoComplete="off" style="flex:1;min-width:80px;padding:9px 12px;border-radius:11px;border:1.5px solid {{ it.bd }};background:var(--card);color:var(--ink);font-family:Nunito;font-size:14.5px;font-weight:800;outline:none">
+                      <button onClick="{{ it.onCheck }}" disabled="{{ it.disabled }}" style="flex:none;background:var(--solid);color:#fff;border:none;border-radius:11px;padding:9px 14px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;opacity:{{ it.btnOpacity }}">{{ tr.svCheck }}</button>
+                    </div>
+                    <sc-if value="{{ it.fbOn }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top:8px;font-size:13px;font-weight:700;color:{{ it.fbColor }};line-height:1.45">{{ it.fb }}</div>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+
+      <!-- multiple choice -->
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+        <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ tr.svMcTitle }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:14px">
+          <sc-for list="{{ svMcItems }}" as="mi" hint-placeholder-count="10">
+            <div style="background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:13px 15px">
+              <div style="display:flex;gap:9px;align-items:baseline">
+                <span style="flex:none;width:20px;color:var(--ink3);font-weight:900;font-size:12.5px">{{ mi.n }}</span>
+                <div style="flex:1">
+                  <div style="font-weight:800;color:var(--ink);font-size:15px;line-height:1.45">{{ mi.q }}</div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+                    <sc-for list="{{ mi.options }}" as="op" hint-placeholder-count="4">
+                      <button onClick="{{ op.onClick }}" disabled="{{ op.disabled }}" style="border:2px solid {{ op.bd }};background:{{ op.bg }};color:{{ op.fg }};border-radius:11px;padding:8px 14px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;transition:all .13s" style-hover="transform:translateY(-2px)">{{ op.label }}</button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ mi.fbOn }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:9px;font-size:13px;font-weight:700;color:{{ mi.fbColor }};line-height:1.45">{{ mi.fb }}</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- translation -->
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+        <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ tr.svTransTitle }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-top:14px">
+          <sc-for list="{{ svTransItems }}" as="ti" hint-placeholder-count="10">
+            <div style="background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:13px 15px">
+              <div style="display:flex;gap:9px;align-items:baseline">
+                <span style="flex:none;width:20px;color:var(--ink3);font-weight:900;font-size:12.5px">{{ ti.n }}</span>
+                <div style="flex:1">
+                  <div style="font-weight:800;color:var(--ink);font-size:15px;line-height:1.45;font-style:italic">{{ ti.en }}</div>
+                  <div style="display:flex;gap:7px;margin-top:9px">
+                    <input value="{{ ti.value }}" onChange="{{ ti.onChange }}" onKeyDown="{{ ti.onKey }}" disabled="{{ ti.disabled }}" placeholder="{{ tr.svTransPh }}" autoComplete="off" style="flex:1;min-width:120px;padding:9px 12px;border-radius:11px;border:1.5px solid {{ ti.bd }};background:var(--card);color:var(--ink);font-family:Nunito;font-size:14.5px;font-weight:700;outline:none">
+                    <button onClick="{{ ti.onCheck }}" disabled="{{ ti.disabled }}" style="flex:none;background:var(--solid);color:#fff;border:none;border-radius:11px;padding:9px 14px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;opacity:{{ ti.btnOpacity }}">{{ tr.svCheck }}</button>
+                  </div>
+                  <sc-if value="{{ ti.fbOn }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:8px;font-size:13px;font-weight:700;color:{{ ti.fbColor }};line-height:1.45">{{ ti.fb }}</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- guided AI conversation -->
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px;margin-bottom:8px">
+        <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ tr.svChatTitle }}</div>
+        <div style="color:var(--ink2);font-size:13.5px;font-weight:600;margin-top:5px;line-height:1.5;max-width:600px">{{ tr.svChatIntro }}</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">
+          <sc-for list="{{ svVerbChips }}" as="vc" hint-placeholder-count="4">
+            <span style="background:{{ vc.bg }};border:1.5px solid {{ vc.bd }};color:{{ vc.fg }};border-radius:11px;padding:7px 13px;font-weight:800;font-size:13px">{{ vc.label }}</span>
+          </sc-for>
+        </div>
+        <div id="sv-chat-scroll" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:4px">
+          <sc-for list="{{ svChatMsgs }}" as="m" hint-placeholder-count="1">
+            <div style="align-self:{{ m.align }};max-width:88%;background:{{ m.bg }};color:{{ m.fg }};border-radius:{{ m.radius }};padding:10px 14px;font-size:14px;font-weight:600;line-height:1.55;white-space:pre-wrap">{{ m.text }}</div>
+          </sc-for>
+          <sc-if value="{{ svChatBusy }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self:flex-start;background:var(--cream2);border-radius:14px 14px 14px 4px;padding:12px 16px;display:inline-flex;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:cj-blink 1.2s infinite"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:cj-blink 1.2s .2s infinite"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:cj-blink 1.2s .4s infinite"></span></div>
+          </sc-if>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <input value="{{ svChatIn }}" onChange="{{ onSvChatIn }}" onKeyDown="{{ onSvChatKey }}" placeholder="{{ tr.svChatPh }}" autoComplete="off" style="flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line2);background:var(--cream);color:var(--ink);font-family:Nunito;font-size:14px;font-weight:600;outline:none">
+          <button onClick="{{ onSvChatSend }}" disabled="{{ svChatBusy }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:12px;padding:11px 20px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 8px 18px rgba(224,102,75,.28)">{{ tr.nbSend }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== TAB: TOPIC ENGINE (verbos de cambio · también/tampoco) ===================== -->
+    <sc-if value="{{ tpOn }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink);line-height:1.15">{{ tpTitle }}</div>
+            <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:600px;line-height:1.5">{{ tpBody }}</div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button onClick="{{ onTpGen }}" disabled="{{ tpBusy }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:0 10px 22px rgba(224,102,75,.3);white-space:nowrap;opacity:{{ tpGenOpacity }}">{{ tpGenLabel }}</button>
+            <button onClick="{{ onTpReset }}" style="background:var(--card);border:1.5px solid var(--line2);color:var(--ink2);border-radius:14px;padding:13px 18px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">↺ {{ tr.svReset }}</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px">
+          <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px;color:var(--ink2)"><span style="color:var(--sage-d)">✓ {{ tpCorrect }}</span> / {{ tpTotal }} {{ tr.svScore }}</div>
+          <div style="flex:1;min-width:160px;height:8px;background:var(--track);border-radius:8px;overflow:hidden"><div style="height:100%;width:{{ tpPct }}%;background:linear-gradient(90deg,var(--terra),#E8814B);border-radius:8px;transition:width .4s ease"></div></div>
+          <div style="color:var(--ink3);font-weight:800;font-size:13px">{{ tpAnswered }} {{ tr.svAnswered }}</div>
+        </div>
+        <sc-if value="{{ tpGenOn }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--gold-soft);color:var(--gold-d);border-radius:11px;padding:9px 13px;font-weight:700;font-size:13px;margin-top:12px;display:inline-block">{{ tpGenNote }}</div>
+        </sc-if>
+      </div>
+
+      <!-- teoría -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px">
+        <sc-for list="{{ tpTheory }}" as="th" hint-placeholder-count="3">
+          <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(61,49,40,.06)">
+            <div style="padding:14px 18px 12px;background:{{ th.bg }};border-bottom:1px solid var(--line)">
+              <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:{{ th.fg }};line-height:1.15">{{ th.v }}</div>
+              <div style="font-size:12px;color:var(--ink2);font-weight:700;margin-top:3px">{{ th.sub }}</div>
+            </div>
+            <div style="padding:13px 18px 16px;display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{ th.rules }}" as="rl" hint-placeholder-count="4">
+                <div style="display:flex;gap:9px;align-items:baseline">
+                  <span style="flex:none;width:6px;height:6px;border-radius:50%;background:{{ th.color }};margin-top:6px"></span>
+                  <div style="font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.5">{{ rl.t }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- expresiones fijas / pares -->
+      <sc-if value="{{ tpExtraOn }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+          <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ tpExtraTitle }}</div>
+          <div style="color:var(--ink3);font-size:13px;font-weight:700;font-style:italic;margin-top:4px">{{ tpExtraNote }}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:14px">
+            <sc-for list="{{ tpExtraItems }}" as="ei" hint-placeholder-count="8">
+              <div style="background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px">
+                <div style="font-weight:900;color:var(--ink);font-size:14.5px;line-height:1.45">{{ ei.ex }}</div>
+                <div style="color:var(--ink2);font-size:13px;font-weight:600;margin-top:5px;line-height:1.45">= {{ ei.mean }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- tipo A: opción múltiple -->
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+        <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ tpMcTitle }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:14px">
+          <sc-for list="{{ tpMc }}" as="mi" hint-placeholder-count="8">
+            <div style="background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:13px 15px">
+              <div style="display:flex;gap:9px;align-items:baseline">
+                <span style="flex:none;width:20px;color:var(--ink3);font-weight:900;font-size:12.5px">{{ mi.n }}</span>
+                <div style="flex:1">
+                  <div style="font-weight:800;color:var(--ink);font-size:15px;line-height:1.45">{{ mi.q }}</div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+                    <sc-for list="{{ mi.options }}" as="op" hint-placeholder-count="2">
+                      <button onClick="{{ op.onClick }}" disabled="{{ op.disabled }}" style="border:2px solid {{ op.bd }};background:{{ op.bg }};color:{{ op.fg }};border-radius:11px;padding:8px 14px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;transition:all .13s" style-hover="transform:translateY(-2px)">{{ op.label }}</button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ mi.fbOn }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:9px;font-size:13px;font-weight:700;color:{{ mi.fbColor }};line-height:1.45">{{ mi.fb }}</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- tipo B: rellenar huecos -->
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:18px">
+        <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ tpFillTitle }}</div>
+        <div style="color:var(--ink3);font-size:13px;font-weight:700;font-style:italic;margin-top:4px">{{ tpFillNote }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:14px">
+          <sc-for list="{{ tpFill }}" as="it" hint-placeholder-count="9">
+            <div style="background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:13px 15px">
+              <div style="display:flex;gap:9px;align-items:baseline">
+                <span style="flex:none;width:20px;color:var(--ink3);font-weight:900;font-size:12.5px">{{ it.n }}</span>
+                <div style="flex:1">
+                  <div style="font-weight:800;color:var(--ink);font-size:15px;line-height:1.45">{{ it.q }}</div>
+                  <div style="color:var(--ink3);font-size:12.5px;font-weight:700;font-style:italic;margin-top:3px">{{ it.hint }}</div>
+                  <div style="display:flex;gap:7px;margin-top:9px">
+                    <input value="{{ it.value }}" onChange="{{ it.onChange }}" onKeyDown="{{ it.onKey }}" disabled="{{ it.disabled }}" autoComplete="off" style="flex:1;min-width:80px;padding:9px 12px;border-radius:11px;border:1.5px solid {{ it.bd }};background:var(--card);color:var(--ink);font-family:Nunito;font-size:14.5px;font-weight:800;outline:none">
+                    <button onClick="{{ it.onCheck }}" disabled="{{ it.disabled }}" style="flex:none;background:var(--solid);color:#fff;border:none;border-radius:11px;padding:9px 14px;font-family:Nunito;font-weight:800;font-size:13px;cursor:pointer;opacity:{{ it.btnOpacity }}">{{ tr.svCheck }}</button>
+                  </div>
+                  <sc-if value="{{ it.fbOn }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:8px;font-size:13px;font-weight:700;color:{{ it.fbColor }};line-height:1.45">{{ it.fb }}</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===================== TAB: HISTORIAS CON HUECOS ===================== -->
+    <sc-if value="{{ isHist }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink);line-height:1.15">{{ hsTitle }}</div>
+            <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:600px;line-height:1.5">{{ hsBody }}</div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button onClick="{{ onHsGen }}" disabled="{{ hsBusy }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:0 10px 22px rgba(224,102,75,.3);white-space:nowrap;opacity:{{ hsGenOpacity }}">{{ hsGenLabel }}</button>
+            <button onClick="{{ onHsReset }}" style="background:var(--card);border:1.5px solid var(--line2);color:var(--ink2);border-radius:14px;padding:13px 18px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap">↺ {{ tr.svReset }}</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px">
+          <div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:800;font-size:14px;color:var(--ink2)"><span style="color:var(--sage-d)">✓ {{ hsCorrect }}</span> / {{ hsTotal }} {{ tr.svScore }}</div>
+          <div style="flex:1;min-width:160px;height:8px;background:var(--track);border-radius:8px;overflow:hidden"><div style="height:100%;width:{{ hsPct }}%;background:linear-gradient(90deg,var(--terra),#E8814B);border-radius:8px;transition:width .4s ease"></div></div>
+          <div style="color:var(--ink3);font-weight:800;font-size:13px">{{ hsAnswered }} {{ tr.svAnswered }}</div>
+        </div>
+      </div>
+
+      <!-- story picker -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+        <sc-for list="{{ hsChips }}" as="c" hint-placeholder-count="8">
+          <button onClick="{{ c.onClick }}" style="border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};border-radius:12px;padding:8px 13px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer;display:flex;gap:7px;align-items:center">{{ c.label }}<span style="font-size:11.5px;font-weight:800;opacity:.75">{{ c.prog }}</span></button>
+        </sc-for>
+      </div>
+
+      <!-- story -->
+      <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:14px">
+        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <div style="font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;color:var(--ink)">{{ hsStoryTitle }}</div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--terra-d);background:var(--terra-soft);border-radius:9px;padding:3px 9px">{{ hsStoryFocus }}</div>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--ink3);margin-top:6px">{{ hsHowTo }}</div>
+        <div style="font-size:17px;line-height:2.6;color:var(--ink);margin-top:12px;font-weight:600">
+          <sc-for list="{{ hsParts }}" as="p" hint-placeholder-count="12">
+            <sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}"><span>{{ p.text }}</span></sc-if>
+            <sc-if value="{{ p.isBlank }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;vertical-align:middle;margin:0 2px"><span style="font-size:10.5px;font-weight:900;color:var(--ink3)">{{ p.n }}</span><input aria-label="{{ p.aria }}" value="{{ p.value }}" onChange="{{ p.onChange }}" onKeyDown="{{ p.onKey }}" disabled="{{ p.disabled }}" autoComplete="off" autoCapitalize="off" spellCheck="false" style="width:{{ p.w }}px;padding:5px 9px;border-radius:9px;border:1.8px solid {{ p.bd }};background:{{ p.bg }};color:{{ p.fg }};font-family:Nunito;font-size:15.5px;font-weight:800;outline:none" /><span style="font-size:12.5px;font-weight:800;font-style:italic;color:{{ p.hintColor }}">{{ p.hint }}</span></span></sc-if>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+          <button onClick="{{ onHsCheckAll }}" style="background:var(--solid);color:#fff;border:none;border-radius:12px;padding:11px 18px;font-family:Nunito;font-weight:800;font-size:14px;cursor:pointer">✓ {{ hsCheckAllLabel }}</button>
+        </div>
+      </div>
+
+      <!-- feedback -->
+      <sc-if value="{{ hsFbOn }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:14px;margin-bottom:8px">
+          <div style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">{{ hsFbTitle }}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:12px">
+            <sc-for list="{{ hsFb }}" as="f" hint-placeholder-count="4">
+              <div style="background:var(--cream);border:1px solid var(--line);border-left:4px solid {{ f.color }};border-radius:13px;padding:11px 14px">
+                <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
+                  <span style="font-size:11.5px;font-weight:900;color:var(--ink3)">{{ f.n }}</span>
+                  <span style="font-weight:900;font-size:15px;color:{{ f.color }}">{{ f.mark }} {{ f.answer }}</span>
+                  <span style="font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--cream2);border-radius:8px;padding:2px 8px">{{ f.tense }}</span>
+                </div>
+                <sc-if value="{{ f.yoursOn }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:700;color:var(--terra-d);margin-top:4px">{{ f.yours }}</div></sc-if>
+                <sc-if value="{{ f.accOn }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:800;color:var(--gold-d);margin-top:4px">{{ f.acc }}</div></sc-if>
+                <div style="font-size:13px;font-weight:600;color:var(--ink2);margin-top:5px;line-height:1.45">{{ f.why }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- ===================== TAB: FRASES ===================== -->
+    <sc-if value="{{ isFrases }}" hint-placeholder-val="{{ false }}">
+      <div style="background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px rgba(196,85,61,.08)">
+        <div style="font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;color:var(--ink)">{{ tr.frTitle }}</div>
+        <div style="color:var(--ink2);font-size:14.5px;margin-top:6px;max-width:560px;line-height:1.5">{{ tr.frBody }}</div>
+        <div style="position:relative;max-width:320px;margin-top:14px">
+          <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:15px">⌕</span>
+          <input value="{{ frSearch }}" onChange="{{ onFrSearch }}" placeholder="{{ tr.frSearchPh }}" autoComplete="off" style="width:100%;padding:10px 13px 10px 32px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font-family:Nunito;font-size:14px;font-weight:600;outline:none">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px">
+        <sc-for list="{{ frGroups }}" as="fg" hint-placeholder-count="5">
+          <div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px">
+            <div style="font-family:Fredoka,sans-serif;font-size:16px;font-weight:600;color:var(--terra-d);margin-bottom:6px">{{ fg.cat }}</div>
+            <sc-for list="{{ fg.items }}" as="fi" hint-placeholder-count="6">
+              <button onClick="{{ fi.onCopy }}" title="{{ tr.frCopied }}" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);padding:9px 4px;cursor:pointer;font-family:Nunito;border-radius:8px;transition:background .12s" style-hover="background:var(--cream)">
+                <span style="font-weight:800;color:var(--ink);font-size:14.5px">{{ fi.es }}</span>
+                <span style="color:var(--ink3);font-size:12.5px;font-weight:600;font-style:italic;text-align:right">{{ fi.en }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <!-- notebook FAB -->
+  <button onClick="{{ onNbToggle }}" title="{{ tr.nbTitle }}" style="position:fixed;right:22px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:19px;border:none;background:linear-gradient(150deg,var(--solid),var(--solid2));color:#FBF3E8;font-size:24px;cursor:pointer;box-shadow:0 14px 30px rgba(61,49,40,.35);transition:transform .14s" style-hover="transform:translateY(-3px) scale(1.04)">✎</button>
+
+  <!-- notebook panel -->
+  <sc-if value="{{ nbOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(400px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-18px 0 50px rgba(61,49,40,.18);display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--ink)">✎ {{ tr.nbTitle }}</span>
+          <sc-if value="{{ nbSavedShow }}" hint-placeholder-val="{{ false }}"><span style="color:var(--sage-d);font-size:12px;font-weight:800">{{ tr.nbSaved }}</span></sc-if>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="display:flex;background:var(--cream);border:1px solid var(--line2);border-radius:11px;padding:3px;gap:2px">
+            <button onClick="{{ onNbTabChat }}" style="border:none;border-radius:8px;padding:6px 11px;font-family:Nunito;font-weight:800;font-size:12.5px;cursor:pointer;background:{{ nbChatBg }};color:{{ nbChatFg }}">{{ tr.nbChat }}</button>
+            <button onClick="{{ onNbTabNotes }}" style="border:none;border-radius:8px;padding:6px 11px;font-family:Nunito;font-weight:800;font-size:12.5px;cursor:pointer;background:{{ nbNotesBg }};color:{{ nbNotesFg }}">{{ tr.nbNotes }}</button>
+          </div>
+          <button onClick="{{ onNbToggle }}" style="border:none;background:var(--cream2);color:var(--ink2);border-radius:10px;width:32px;height:32px;cursor:pointer;font-size:14px">✕</button>
+        </div>
+      </div>
+      <sc-if value="{{ nbIsNotes }}" hint-placeholder-val="{{ false }}">
+        <textarea value="{{ nbNotes }}" onChange="{{ onNbNotes }}" placeholder="{{ tr.nbNotesPh }}" style="flex:1;margin:14px 16px 16px;padding:14px;border-radius:14px;border:1.5px solid var(--line2);background:var(--cream);color:var(--ink);font-family:Nunito;font-size:14.5px;font-weight:600;line-height:1.6;outline:none;resize:none"></textarea>
+      </sc-if>
+      <sc-if value="{{ nbIsChat }}" hint-placeholder-val="{{ false }}">
+        <div id="nb-chat-scroll" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ nbMsgList }}" as="m" hint-placeholder-count="1">
+            <div style="display:flex;align-items:flex-end;gap:6px;align-self:{{ m.align }};max-width:92%">
+              <div style="max-width:100%;background:{{ m.bg }};color:{{ m.fg }};border-radius:{{ m.radius }};padding:10px 14px;font-size:14px;font-weight:600;line-height:1.55;white-space:pre-wrap">{{ m.text }}</div>
+              <sc-if value="{{ m.showSpeak }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ m.onSpeak }}" title="{{ tr.micTitle }}" style="flex:none;border:none;background:var(--cream2);color:var(--ink2);border-radius:9px;width:28px;height:28px;cursor:pointer;font-size:12px">🔊</button>
+              </sc-if>
+            </div>
+          </sc-for>
+          <sc-if value="{{ nbBusy }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self:flex-start;background:var(--cream2);border-radius:14px 14px 14px 4px;padding:12px 16px;display:inline-flex;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:cj-blink 1.2s infinite"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:cj-blink 1.2s .2s infinite"></span><span style="width:7px;height:7px;border-radius:50%;background:var(--ink3);animation:cj-blink 1.2s .4s infinite"></span></div>
+          </sc-if>
+        </div>
+        <div style="display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)">
+          <input value="{{ nbInput }}" onChange="{{ onNbInput }}" onKeyDown="{{ onNbKey }}" placeholder="{{ tr.nbChatPh }}" autoComplete="off" style="flex:1;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line2);background:var(--cream);color:var(--ink);font-family:Nunito;font-size:14px;font-weight:600;outline:none">
+          <button onClick="{{ onNbMic }}" title="{{ tr.micTitle }}" style="flex:none;border:1.5px solid {{ nbMicBd }};background:{{ nbMicBg }};color:{{ nbMicFg }};border-radius:12px;width:42px;cursor:pointer;font-size:15px">{{ nbMicIcon }}</button>
+          <button onClick="{{ onNbSend }}" disabled="{{ nbBusy }}" style="background:linear-gradient(135deg,var(--terra),#E8814B);color:#fff;border:none;border-radius:12px;padding:11px 17px;font-family:Nunito;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 8px 18px rgba(224,102,75,.28)">{{ tr.nbSend }}</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- toast -->
+  <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:90;background:var(--solid);color:#FBF3E8;border-radius:12px;padding:10px 18px;font-family:Nunito;font-weight:800;font-size:13.5px;box-shadow:0 12px 28px rgba(61,49,40,.3)">{{ toastMsg }}</div>
+  </sc-if>
+
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    loaded:false, lang:'es', tab:'conjugar', view:'board',
+    search:'', activeTenses:['presente','indefinido','imperfecto','perfecto','futuro','imperativo','imperativoneg','subjpresente','condicional','subjimperfecto'], activeExtra:['participio','gerundio'], rowFilter:'all', typeFilter:'all', sort:'freq', showAll:false, rowLimit:6,
+    mastery:{}, trouble:[], xp:0, bestStreak:0,
+    dVerb:null, dTense:null, dInputs:['','','','','',''], dResult:[null,null,null,null,null,null], dNote:['','','','','',''],
+    dInputsNeg:[], dResultNeg:[], dNoteNeg:[], focusCol:'aff', shakeIdxNeg:-1,
+    hearts:3, streak:0, roundXp:0, elapsed:0, focusIdx:0, shakeIdx:-1, hintsUsed:0, recap:null, micListening:null,
+    cloze:null, quiz:null, prepMode:'porpara',
+    artGen:[], artBusy:false, artMsg:'', myWords:[], artInput:'', artInputArt:'el', artListOpen:false, quizBusy:false,
+    vocTopic:'', vocBusy:false, vocResult:null, vocLists:[], vocMsg:'',
+    frSearch:'', examStage:'start',
+    svVals:{}, svRes:{}, svData:null, svBusy:false, svChat:[], svChatIn:'', svChatBusy:false,
+    tpData:{}, tpBusy:'', mapIrr:{},
+    hsIdx:0, hsGen:[], hsBusy:false, hsAcc:{}, vos:true,
+    nbOpen:false, nbTab:'chat', nbNotes:'', nbMsgs:[], nbBusy:false, nbInput:'', nbSavedShow:false, nbAutoSpeak:false,
+    toast:'',
+  };
+  KEY='conjuga_v2';
+  RESTORE_KEY='conjuga_restored_v1';
+  RESTORE={"mastery":{},"trouble":[],"xp":0,"bestStreak":0,"myWords":[]};
+  ALL_TENSES=['presente','indefinido','imperfecto','perfecto','futuro','imperativo','imperativoneg','subjpresente','condicional','subjimperfecto'];
+
+  async importData(p){
+    try { return await import(p+'?v=9'); } catch(e1) {
+      try { return await import(new URL(p, document.baseURI).href); } catch(e2) {
+        const txt=await (await fetch(p)).text();
+        const url=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));
+        try { return await import(url); } finally { try{ URL.revokeObjectURL(url); }catch(e){} }
+      }
+    }
+  }
+  mergeRestore(d){
+    const R=this.RESTORE, m=JSON.parse(JSON.stringify(d.mastery||{}));
+    for(const v in R.mastery) for(const t in R.mastery[v]){
+      if(!m[v]) m[v]={};
+      const a=m[v][t], b=R.mastery[v][t];
+      if(!a||(a.best||0)<b.best) m[v][t]={best:b.best, attempts:Math.max((a&&a.attempts)||0,b.attempts), correct:Math.max((a&&a.correct)||0,b.correct)};
+    }
+    const trouble=(d.trouble||[]).slice(); R.trouble.forEach(v=>{ if(!trouble.includes(v)) trouble.push(v); });
+    const mine=d.myWords||[];
+    const myWords=R.myWords.filter(w=>!mine.some(x=>x.w===w.w)).concat(mine);
+    return Object.assign({}, d, {mastery:m, trouble, myWords, xp:Math.max(d.xp||0,R.xp), bestStreak:Math.max(d.bestStreak||0,R.bestStreak)});
+  }
+
+  applyTheme(){ try{ document.documentElement.classList.toggle('cj-dark', this.state.theme==='dark'); }catch(e){} }
+  toggleTheme(){ const th=this.state.theme==='dark'?'light':'dark'; try{ localStorage.setItem('cj-theme',th); }catch(e){} this.setState({theme:th},()=>this.applyTheme()); }
+  async componentDidMount(){
+    { let th='dark'; try{ th=localStorage.getItem('cj-theme')||'dark'; }catch(e){} this.setState({theme:th},()=>this.applyTheme()); }
+    try { this.M = await this.importData('./verbs.js'); this.X = await this.importData('./exercises.js'); } catch(e){ console.error('data load failed', e); }
+    this.M0=this.M;
+    this.load();
+    this.setState({loaded:true});
+  }
+  componentWillUnmount(){ if(this.timer) clearInterval(this.timer); }
+
+  load(){
+    let d=null;
+    try{ d=JSON.parse(localStorage.getItem(this.KEY)||'null'); }catch(e){}
+    if(!d){ try{ const r1=JSON.parse(localStorage.getItem('conjuga_v1')||'null'); if(r1) d={mastery:r1.mastery, trouble:r1.trouble, xp:r1.xp, bestStreak:r1.bestStreak}; }catch(e){} }
+    d=d||{};
+    let restored=false; try{ restored=!!localStorage.getItem(this.RESTORE_KEY); }catch(e){}
+    if(!restored) d=this.mergeRestore(d);
+    const st={mastery:d.mastery||{}, trouble:d.trouble||[], xp:d.xp||0, bestStreak:d.bestStreak||0, lang:d.lang||'es', nbNotes:d.nbNotes||'', nbMsgs:d.nbMsgs||[], myWords:d.myWords||[], vocLists:d.vocLists||[]};
+    if(Array.isArray(d.activeTenses)){ const at=d.activeTenses.filter(t=>this.ALL_TENSES.includes(t)); if(at.length) st.activeTenses=at; }
+    st.vos=d.vos!==false; if(this.M0) this.M=st.vos?this.withVos(this.M0):this.M0;
+    if(Array.isArray(d.hsGen)) st.hsGen=d.hsGen.filter(x=>x&&x.id&&typeof x.text==='string').slice(-12);
+    if(Array.isArray(d.activeExtra)) st.activeExtra=d.activeExtra.filter(k=>k==='participio'||k==='gerundio');
+    this.setState(st,()=>{ if(!restored){ this.save(); try{ localStorage.setItem(this.RESTORE_KEY,'1'); }catch(e){} } });
+  }
+  save(){ const s=this.state; try{ localStorage.setItem(this.KEY, JSON.stringify({mastery:s.mastery, trouble:s.trouble, xp:s.xp, bestStreak:s.bestStreak, lang:s.lang, nbNotes:s.nbNotes, nbMsgs:s.nbMsgs.slice(-30), myWords:s.myWords, vocLists:s.vocLists, activeTenses:s.activeTenses, activeExtra:s.activeExtra, hsGen:s.hsGen, vos:s.vos})); }catch(e){} }
+
+  // ---------- audio ----------
+  ensureAudio(){ if(!this.ac){ try{ this.ac=new (window.AudioContext||window.webkitAudioContext)(); this.master=this.ac.createGain(); this.master.gain.value=0.85; this.master.connect(this.ac.destination);}catch(e){} } if(this.ac&&this.ac.state==='suspended') this.ac.resume(); }
+  tone(freq,t0,dur,type,peak,glide){ if(!this.ac)return; const o=this.ac.createOscillator(),g=this.ac.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(freq,t0); if(glide)o.frequency.exponentialRampToValueAtTime(glide,t0+dur); g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(peak||0.06,t0+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); o.connect(g); g.connect(this.master); o.start(t0); o.stop(t0+dur+0.04); }
+  sCorrect(){ this.ensureAudio(); if(!this.ac)return; const t=this.ac.currentTime; this.tone(659.25,t,0.15,'sine',0.07); this.tone(987.77,t+0.075,0.17,'sine',0.055); }
+  sWrong(){ this.ensureAudio(); if(!this.ac)return; const t=this.ac.currentTime; this.tone(190,t,0.22,'triangle',0.06,128); this.tone(142,t+0.02,0.2,'sine',0.028,108); }
+  sDone(up){ this.ensureAudio(); if(!this.ac)return; const t=this.ac.currentTime; const ns=up?[523.25,659.25,783.99,1046.5]:[440,523.25,659.25]; ns.forEach((f,i)=>this.tone(f,t+i*0.1,0.2,'sine',0.06)); }
+  sHint(){ this.ensureAudio(); if(!this.ac)return; const t=this.ac.currentTime; this.tone(880,t,0.09,'sine',0.04); }
+
+  // ---------- helpers ----------
+  tr(){ return (this.X&&this.X.I18N[this.state.lang])||{}; }
+  norm(s){ return (s||'').trim().toLowerCase().replace(/\s+/g,' '); }
+  fmtTime(s){ const m=Math.floor(s/60),x=s%60; return m+':'+(x<10?'0':'')+x; }
+  shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
+  sample(a,n){ return this.shuffle(a).slice(0,n); }
+  shortP(t){ const imp=(t==='imperativo'||t==='imperativoneg'); const a=imp?['tú','Ud.','nos.','vosot.','Uds.']:['yo','tú','él','nos.','vosot.','ellos']; if(this.state.vos) a.splice(imp?1:2,0,'vos'); return a; }
+
+  // ---------- voseo ----------
+  vosPresente(v,f){ const ov={ser:'sos',haber:'has'}; if(ov[v]) return ov[v]; if(!f) return f; const parts=f.split(' '); let w=parts.pop();
+    if(/áis$/.test(w)) w=w.slice(0,-3)+'ás'; else if(/éis$/.test(w)) w=w.slice(0,-3)+'és'; else if(/ais$/.test(w)) w=w.slice(0,-3)+'as'; else if(/eis$/.test(w)) w=w.slice(0,-3)+'es';
+    const pre=parts.map(p=>p==='os'?'te':p); pre.push(w); return pre.join(' '); }
+  vosImperativo(v,f,tu){ const ov={ir:'andá', irse:'andate', ver:'ve', dar:'da'}; if(ov[v]) return ov[v]; if(!f||/\s/.test(f)) return tu;
+    const acc={a:'á',e:'é',i:'í'}, plain={'á':'a','é':'e','í':'i'};
+    if(/d$/.test(f)){ const st=f.slice(0,-1); const last=st.slice(-1); return st.slice(0,-1)+(acc[last]||last); }
+    if(/os$/.test(f)){ let st=f.slice(0,-2); const last=st.slice(-1); st=st.slice(0,-1)+(plain[last]||last); return st+'te'; }
+    return tu; }
+  withVos(M0){
+    const M=Object.assign({},M0), isImpT=t=>(t==='imperativo'||t==='imperativoneg');
+    const PR={}; Object.keys(M0.PRONOUNS||{}).forEach(t=>{ const a=M0.PRONOUNS[t].slice(); a.splice(isImpT(t)?1:2,0,'vos'); PR[t]=a; }); M.PRONOUNS=PR;
+    const V={}; (M0.VERB_LIST||[]).forEach(v=>{ const src=M0.VERBS[v], dst=Object.assign({},src);
+      (M0.TENSES||[]).forEach(t=>{ const a=(src[t]||[]).slice(); if(!a.length){ dst[t]=a; return; } const imp=isImpT(t); let f;
+        if(t==='presente') f=this.vosPresente(v,a[4]); else if(t==='imperativo') f=this.vosImperativo(v,a[3],a[0]); else f=a[imp?0:1];
+        a.splice(imp?1:2,0,f); dst[t]=a; });
+      V[v]=dst; }); M.VERBS=V;
+    M.CONJ_MAPS=(M0.CONJ_MAPS||[]).map(m=>{ const imp=(m.tense||m.key)==='imperativo', at=imp?1:2;
+      const persons=(m.persons||[]).slice(); persons.splice(at,0,'vos');
+      const cells=(m.cells||[]).map(r=>r.slice());
+      const row= m.key==='presente' ? ['-ás','-és','-ís'] : imp ? ['-á','no -es','-é / -í','no -as'] : ((m.cells||[])[imp?0:1]||[]).slice();
+      cells.splice(at,0,row); return Object.assign({},m,{persons,cells}); });
+    return M;
+  }
+  toggleVos(){ const on=!this.state.vos; if(this.M0) this.M=on?this.withVos(this.M0):this.M0; if(this.timer){clearInterval(this.timer);this.timer=null;}
+    const upd={vos:on}; if(this.state.view==='drill'||this.state.view==='cloze') upd.view='board'; this.setState(upd,()=>this.save()); }
+  showToast(msg){ if(this._tt)clearTimeout(this._tt); this.setState({toast:msg}); this._tt=setTimeout(()=>this.setState({toast:''}),1400); }
+
+  async ai(prompt, maxTokens){
+    if(!(window.claude&&window.claude.complete)) throw new Error('no-ai');
+    const r=await window.claude.complete({messages:[{role:'user',content:prompt}], system:'Eres un profesor de español experto. Responde SOLO con JSON válido, sin texto adicional ni markdown.', max_tokens:maxTokens||1600});
+    const m=String(r).match(/\[[\s\S]*\]|\{[\s\S]*\}/);
+    return JSON.parse(m?m[0]:r);
+  }
+
+  // ---------- mastery ----------
+  rec(v,t){ const m=this.state.mastery; return (m[v]&&m[v][t])||null; }
+  cellState(v,t){ const r=this.rec(v,t); if(!r)return {state:'new',best:0}; if((r.best||0)>=6)return {state:'mastered',best:6}; return {state:'learning',best:r.best||0}; }
+  verbScore(v){ let sc=0; for(const t of this.state.activeTenses){const c=this.cellState(v,t);sc+= c.state==='mastered'?2:c.state==='learning'?1:0;} return sc; }
+  filteredVerbs(){ if(!this.M)return []; const s=this.state; let list=this.M.VERB_LIST.slice(); const q=this.norm(s.search);
+    if(q) list=list.filter(v=>v.includes(q)||this.norm(this.M.VERBS[v].en).includes(q));
+    if(s.typeFilter!=='all') list=list.filter(v=>(this.M.VERB_CATS[v]||[]).includes(s.typeFilter));
+    if(s.rowFilter==='trouble') list=list.filter(v=>s.trouble.includes(v));
+    else if(s.rowFilter==='mastered') list=list.filter(v=>s.activeTenses.length&&s.activeTenses.every(t=>this.cellState(v,t).state==='mastered'));
+    else if(s.rowFilter==='learning') list=list.filter(v=>s.activeTenses.some(t=>this.cellState(v,t).state==='learning'));
+    else if(s.rowFilter==='new') list=list.filter(v=>s.activeTenses.every(t=>this.cellState(v,t).state==='new'));
+    if(s.sort==='az') list.sort((a,b)=>a.localeCompare(b,'es'));
+    else if(s.sort==='weak') list.sort((a,b)=>this.verbScore(a)-this.verbScore(b)||a.localeCompare(b,'es'));
+    return list;
+  }
+  toggleExtra(k){ const a=this.state.activeExtra.slice(); const i=a.indexOf(k); if(i>=0)a.splice(i,1); else a.push(k); this.setState({activeExtra:a},()=>this.save()); }
+  toggleTense(t){ const a=this.state.activeTenses.slice(); const i=a.indexOf(t); if(i>=0){ if(a.length>1)a.splice(i,1); } else { a.push(t); if(t==='imperativo'&&!a.includes('imperativoneg'))a.push('imperativoneg'); a.sort((x,y)=>this.M.TENSES.indexOf(x)-this.M.TENSES.indexOf(y)); } this.setState({activeTenses:a},()=>this.save()); }
+  toggleTrouble(v){ const t=this.state.trouble.slice(); const i=t.indexOf(v); if(i>=0)t.splice(i,1); else t.push(v); this.setState({trouble:t},()=>this.save()); }
+
+  // ---------- tabs ----------
+  setTab(t){
+    const upd={tab:t, nbOpen:this.state.nbOpen};
+    if(t==='examen'){ upd.examStage='start'; upd.quiz=null; this.setState(upd); return; }
+    if(t==='sentir'){ if(!this.state.svChat.length) upd.svChat=[{role:'assistant',content:'¡Hola! Vamos a charlar un poco. Cuéntame: ¿cómo te sientes hoy y qué te parece el tiempo que hace?'}]; this.setState(upd,()=>this.svScroll()); return; }
+    this.setState(upd,()=>{
+      const pool=this.poolFor(t);
+      if(pool && (!this.state.quiz || this.state.quiz.pool!==pool)) this.startQuiz(pool);
+    });
+  }
+  poolFor(t){ if(t==='articulos')return 'articulos'; if(t==='preposiciones')return this.state.prepMode; if(t==='algun')return 'algun'; if(t==='serestar')return 'serestar'; if(t==='normas')return 'normas'; if(t==='perifrasis')return 'perifrasis'; if(t==='imppron')return 'imppron'; if(t==='pronombres')return 'pronombres'; return null; }
+  setPrepMode(m){ this.setState({prepMode:m},()=>this.startQuiz(m)); }
+
+  // ---------- drill ----------
+  startTimer(fromSec){ if(this.timer)clearInterval(this.timer); this._t0=Date.now()-(fromSec||0)*1000; this.timer=setInterval(()=>this.setState({elapsed:Math.floor((Date.now()-this._t0)/1000)}),500); }
+  slotCount(t){ return (this.M.PRONOUNS[t]||[]).length || 6; }
+  openDrill(v,t){ this.ensureAudio(); this.startTimer(0); const n=this.slotCount(t); const isImp=t==='imperativo';
+    this.setState({view:'drill', dVerb:v, dTense:t, dInputs:new Array(n).fill(''), dResult:new Array(n).fill(null), dNote:new Array(n).fill(''), dInputsNeg:new Array(isImp?n:0).fill(''), dResultNeg:new Array(isImp?n:0).fill(null), dNoteNeg:new Array(isImp?n:0).fill(''), focusCol:'aff', hearts:3, roundXp:0, elapsed:0, focusIdx:0, shakeIdx:-1, hintsUsed:0, recap:null, cloze:null});
+    setTimeout(()=>{const el=document.getElementById('cj-inp-0'); if(el)el.focus();},70);
+  }
+  toBoard(){ if(this.timer){clearInterval(this.timer);this.timer=null;} this.setState({view:'board'}); }
+  switchDrillTense(t){ if(t===this.state.dTense)return; this.openDrill(this.state.dVerb,t); }
+
+  // ---------- voice ----------
+  hasSTT(){ return !!(window.SpeechRecognition||window.webkitSpeechRecognition); }
+  micListen(getVal,setVal,onDone){
+    const Rec=window.SpeechRecognition||window.webkitSpeechRecognition; if(!Rec)return;
+    if(this._recognition){ try{this._recognition.stop();}catch(e){} this._recognition=null; if(this._micIdx===getVal.idx){this.setState({micListening:null});return;} }
+    const rec=new Rec(); rec.lang='es-ES'; rec.interimResults=false; rec.maxAlternatives=1;
+    this._micIdx=getVal.idx; this._recognition=rec;
+    this.setState({micListening:getVal.idx});
+    rec.onresult=(e)=>{ const txt=e.results[0][0].transcript; setVal(txt); };
+    rec.onerror=()=>{ this.setState({micListening:null}); };
+    rec.onend=()=>{ this.setState({micListening:null}); this._recognition=null; if(onDone)onDone(); };
+    try{ rec.start(); }catch(e){ this.setState({micListening:null}); }
+  }
+  speak(text){ if(!window.speechSynthesis)return; const u=new SpeechSynthesisUtterance(text); u.lang='es-ES'; u.rate=0.92; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); }
+  isImp(){ return this.state.dTense==='imperativo'; }
+  checkOne(i){
+    const s=this.state; if(s.dResult[i]) return;
+    const forms=this.M.VERBS[s.dVerb][s.dTense]; const ans=forms[i];
+    const res=s.dResult.slice(),note=s.dNote.slice();
+    let {xp,bestStreak,streak,hearts,roundXp}=s;
+    const ok=(this.norm(s.dInputs[i])===this.norm(ans))&&s.dInputs[i].trim()!=='';
+    if(ok){ res[i]='correct'; note[i]=''; const bonus=Math.min(streak,5)*2; xp+=10+bonus; roundXp+=10+bonus; streak+=1; bestStreak=Math.max(bestStreak,streak); this.sCorrect(); }
+    else { res[i]='wrong'; note[i]=ans; hearts=Math.max(0,hearts-1); streak=0; this.sWrong(); }
+    this.setState({dResult:res,dNote:note,xp,bestStreak,streak,hearts,roundXp,shakeIdx:ok?-1:i},()=>{
+      if(!ok){ setTimeout(()=>{ if(this.state.shakeIdx===i) this.setState({shakeIdx:-1}); },420); }
+      if(this.allResolved()||this.state.hearts<=0){ this.finishDrill(); return; }
+      let ni=this.state.dResult.findIndex((r,idx)=>!r&&idx>i); if(ni<0)ni=this.state.dResult.findIndex(r=>!r);
+      if(ni>=0){ const el=document.getElementById('cj-inp-'+ni); if(el)el.focus(); }
+    });
+  }
+  allResolved(){ const s=this.state; return s.dResult.every(r=>r) && (!this.isImp() || s.dResultNeg.every(r=>r)); }
+  checkOneNeg(i){
+    const s=this.state; if(s.dResultNeg[i]) return;
+    const ans=this.M.VERBS[s.dVerb].imperativoneg[i];
+    const res=s.dResultNeg.slice(),note=s.dNoteNeg.slice();
+    let {xp,bestStreak,streak,hearts,roundXp}=s;
+    const ok=(this.norm(s.dInputsNeg[i])===this.norm(ans))&&s.dInputsNeg[i].trim()!=='';
+    if(ok){ res[i]='correct'; note[i]=''; const bonus=Math.min(streak,5)*2; xp+=10+bonus; roundXp+=10+bonus; streak+=1; bestStreak=Math.max(bestStreak,streak); this.sCorrect(); }
+    else { res[i]='wrong'; note[i]=ans; hearts=Math.max(0,hearts-1); streak=0; this.sWrong(); }
+    this.setState({dResultNeg:res,dNoteNeg:note,xp,bestStreak,streak,hearts,roundXp,shakeIdxNeg:ok?-1:i},()=>{
+      if(!ok){ setTimeout(()=>{ if(this.state.shakeIdxNeg===i) this.setState({shakeIdxNeg:-1}); },420); }
+      if(this.allResolved()||this.state.hearts<=0){ this.finishDrill(); return; }
+      let ni=this.state.dResultNeg.findIndex((r,idx)=>!r&&idx>i); if(ni<0)ni=this.state.dResultNeg.findIndex(r=>!r);
+      if(ni>=0){ const el=document.getElementById('cj-inp-neg-'+ni); if(el)el.focus(); }
+    });
+  }
+  checkAll(){
+    const s=this.state; const forms=this.M.VERBS[s.dVerb][s.dTense]; const isImp=this.isImp();
+    const res=s.dResult.slice(),note=s.dNote.slice();
+    const resN=s.dResultNeg.slice(),noteN=s.dNoteNeg.slice();
+    let {xp,bestStreak,streak,hearts,roundXp}=s; let anyRight=false,anyWrong=false;
+    for(let i=0;i<forms.length;i++){ if(res[i])continue; const ans=forms[i]; const ok=(this.norm(s.dInputs[i])===this.norm(ans))&&s.dInputs[i].trim()!==''; if(ok){res[i]='correct';note[i]='';const bonus=Math.min(streak,5)*2;xp+=10+bonus;roundXp+=10+bonus;streak+=1;bestStreak=Math.max(bestStreak,streak);anyRight=true;} else {res[i]='wrong';note[i]=ans;hearts=Math.max(0,hearts-1);streak=0;anyWrong=true;} }
+    if(isImp){ const negForms=this.M.VERBS[s.dVerb].imperativoneg; for(let i=0;i<negForms.length;i++){ if(resN[i])continue; const ans=negForms[i]; const ok=(this.norm(s.dInputsNeg[i])===this.norm(ans))&&s.dInputsNeg[i].trim()!==''; if(ok){resN[i]='correct';noteN[i]='';const bonus=Math.min(streak,5)*2;xp+=10+bonus;roundXp+=10+bonus;streak+=1;bestStreak=Math.max(bestStreak,streak);anyRight=true;} else {resN[i]='wrong';noteN[i]=ans;hearts=Math.max(0,hearts-1);streak=0;anyWrong=true;} } }
+    if(anyRight)this.sCorrect(); if(anyWrong)setTimeout(()=>this.sWrong(),anyRight?170:0);
+    this.setState({dResult:res,dNote:note,dResultNeg:resN,dNoteNeg:noteN,xp,bestStreak,streak,hearts,roundXp},()=>this.finishDrill());
+  }
+  revealAll(){
+    const s=this.state; const forms=this.M.VERBS[s.dVerb][s.dTense]; const isImp=this.isImp();
+    const res=s.dResult.slice(),note=s.dNote.slice(),inputs=s.dInputs.slice();
+    for(let i=0;i<forms.length;i++){ if(!res[i]){res[i]='revealed';note[i]=forms[i];inputs[i]=forms[i];} }
+    const upd={dResult:res,dNote:note,dInputs:inputs};
+    if(isImp){ const negForms=this.M.VERBS[s.dVerb].imperativoneg; const resN=s.dResultNeg.slice(),noteN=s.dNoteNeg.slice(),inputsN=s.dInputsNeg.slice();
+      for(let i=0;i<negForms.length;i++){ if(!resN[i]){resN[i]='revealed';noteN[i]=negForms[i];inputsN[i]=negForms[i];} }
+      upd.dResultNeg=resN; upd.dNoteNeg=noteN; upd.dInputsNeg=inputsN; }
+    this.setState(upd,()=>this.finishDrill());
+  }
+  hint(){
+    const s=this.state; const isImp=this.isImp();
+    if(isImp && s.focusCol==='neg'){
+      let i=s.focusIdx; if(i==null||s.dResultNeg[i]) i=s.dResultNeg.findIndex(r=>!r);
+      if(i>=0){ const ans=this.M.VERBS[s.dVerb].imperativoneg[i]; const cur=s.dInputsNeg[i]||'';
+        let n=0; while(n<cur.length&&n<ans.length&&cur[n].toLowerCase()===ans[n].toLowerCase())n++;
+        const next=ans.slice(0,Math.min(ans.length,n+1)); const inputs=s.dInputsNeg.slice(); inputs[i]=next;
+        this.setState({dInputsNeg:inputs,hintsUsed:s.hintsUsed+1},()=>{ const el=document.getElementById('cj-inp-neg-'+i); if(el){el.focus(); try{el.setSelectionRange(next.length,next.length);}catch(e){}} });
+        this.sHint(); return; }
+    }
+    let i=s.focusIdx; if(i==null||s.dResult[i]) i=s.dResult.findIndex(r=>!r); if(i<0){ if(isImp){ i=s.dResultNeg.findIndex(r=>!r); if(i>=0){ this.setState({focusCol:'neg',focusIdx:i}); this.hint(); } } return; }
+    const ans=this.M.VERBS[s.dVerb][s.dTense][i]; const cur=s.dInputs[i]||'';
+    let n=0; while(n<cur.length&&n<ans.length&&cur[n].toLowerCase()===ans[n].toLowerCase())n++;
+    const next=ans.slice(0,Math.min(ans.length,n+1));
+    const inputs=s.dInputs.slice(); inputs[i]=next;
+    this.setState({dInputs:inputs,hintsUsed:s.hintsUsed+1},()=>{ const el=document.getElementById('cj-inp-'+i); if(el){el.focus(); try{el.setSelectionRange(next.length,next.length);}catch(e){}} });
+    this.sHint();
+  }
+  finishDrill(){
+    if(this.timer){clearInterval(this.timer);this.timer=null;}
+    const s=this.state; const forms=this.M.VERBS[s.dVerb][s.dTense]; const isImp=this.isImp();
+    const res=s.dResult.slice(),note=s.dNote.slice(),inputs=s.dInputs.slice();
+    for(let i=0;i<forms.length;i++){ if(!res[i]){res[i]='revealed';note[i]=forms[i];if(!inputs[i])inputs[i]=forms[i];} }
+    let negForms=[],resN=[],noteN=[],inputsN=[];
+    if(isImp){ negForms=this.M.VERBS[s.dVerb].imperativoneg; resN=s.dResultNeg.slice(),noteN=s.dNoteNeg.slice(),inputsN=s.dInputsNeg.slice();
+      for(let i=0;i<negForms.length;i++){ if(!resN[i]){resN[i]='revealed';noteN[i]=negForms[i];if(!inputsN[i])inputsN[i]=negForms[i];} } }
+    const correct=res.filter(r=>r==='correct').length + resN.filter(r=>r==='correct').length;
+    const total=forms.length+negForms.length;
+    const m=JSON.parse(JSON.stringify(s.mastery)); if(!m[s.dVerb])m[s.dVerb]={}; const prev=m[s.dVerb][s.dTense]||{best:0,attempts:0,correct:0};
+    m[s.dVerb][s.dTense]={best:Math.max(prev.best||0,correct),attempts:(prev.attempts||0)+1,correct:(prev.correct||0)+correct};
+    const pct=Math.round(correct/total*100);
+    const leveledUp=Math.floor(s.xp/100)>Math.floor((s.xp-s.roundXp)/100);
+    const answers=forms.map((a,i)=>({pronoun:this.M.PRONOUNS[s.dTense][i],answer:a,ok:res[i]==='correct'}))
+      .concat(negForms.map((a,i)=>({pronoun:'no '+this.M.PRONOUNS.imperativo[i],answer:a,ok:resN[i]==='correct'})));
+    const recap={verb:s.dVerb,en:this.M.VERBS[s.dVerb].en,tenseLabel:this.M.TENSE_LABELS[s.dTense],tense:s.dTense,correct,total,pct,xp:s.roundXp,time:s.elapsed,streak:s.streak,hearts:s.hearts,answers,added:false};
+    this.setState({mastery:m,view:'recap',recap,dResult:res,dNote:note,dInputs:inputs,dResultNeg:resN,dNoteNeg:noteN,dInputsNeg:inputsN},()=>{ this.save(); if(pct===100||leveledUp)this.sDone(true); else this.sDone(false); });
+  }
+  startQuickRound(){ const list=this.filteredVerbs(); const tenses=this.state.activeTenses; if(!list.length||!tenses.length)return; let cands=[],min=99; for(const v of list)for(const t of tenses){const c=this.cellState(v,t);const sc=c.state==='mastered'?2:c.state==='learning'?1:0; if(sc<min){min=sc;cands=[[v,t]];}else if(sc===min)cands.push([v,t]);} const p=cands[Math.floor(Math.random()*cands.length)]; this.openDrill(p[0],p[1]); }
+  nextFromRecap(){ const r=this.state.recap; const list=this.filteredVerbs(); let idx=list.indexOf(r.verb); const v=list.length?list[(idx+1+list.length)%list.length]:r.verb; this.openDrill(v,r.tense); }
+
+  // ---------- cloze ----------
+  openCloze(i){
+    const s=this.state; const form=this.M.VERBS[s.dVerb][s.dTense][i];
+    if(this.timer){clearInterval(this.timer);this.timer=null;}
+    this.setState({view:'cloze', cloze:{verb:s.dVerb,tense:s.dTense,pIdx:i,form,items:[],busy:true,fallback:false}});
+    this.genCloze(s.dVerb,s.dTense,i,form);
+  }
+  async genCloze(verb,tense,i,form){
+    const pron=this.M.PRONOUNS[tense][i]; const label=this.M.TENSE_LABELS[tense];
+    try{
+      const arr=await this.ai('Escribe 3 frases naturales y cotidianas en español (nivel A2-B1) que usen EXACTAMENTE la forma verbal "'+form+'" del verbo '+verb+' ('+label+', persona "'+pron+'"). En cada frase sustituye SOLO esa forma verbal por "___". Las frases deben dar contexto suficiente para adivinar la forma. Devuelve JSON: [{"text":"frase con ___","en":"traducción al inglés"}]',900);
+      const items=(Array.isArray(arr)?arr:[]).filter(x=>x&&typeof x.text==='string'&&x.text.includes('___')).slice(0,3).map(x=>({text:x.text,en:x.en||'',a:form,value:'',result:null,note:''}));
+      if(items.length<1) throw new Error('bad');
+      const c=this.state.cloze; if(!c||c.form!==form)return;
+      this.setState({cloze:{...c,items,busy:false,fallback:false}},()=>{const el=document.getElementById('cj-cz-0');if(el)el.focus();});
+    }catch(e){
+      const c=this.state.cloze; if(!c||c.form!==form)return;
+      const forms=this.M.VERBS[verb][tense]; const prons=this.M.PRONOUNS[tense];
+      const n=prons.length; const idxs=[i,(i+2)%n,(i+4)%n];
+      const items=idxs.map(j=>({text:prons[j]+' ___',en:verb+' · '+label,a:forms[j],value:'',result:null,note:''}));
+      this.setState({cloze:{...c,items,busy:false,fallback:true}});
+    }
+  }
+  checkCloze(j){
+    const c=this.state.cloze; if(!c||c.items[j].result)return;
+    const it=c.items[j]; const ok=this.norm(it.value)===this.norm(it.a)&&it.value.trim()!=='';
+    const items=c.items.slice(); let xp=this.state.xp;
+    const trr=this.tr();
+    if(ok){ items[j]={...it,result:'correct',note:trr.nice||'¡bien!'}; xp+=8; this.sCorrect(); }
+    else { items[j]={...it,result:'wrong',note:(trr.was||'era')+' «'+it.a+'»'}; this.sWrong(); }
+    this.setState({cloze:{...c,items},xp},()=>{ this.save(); const ni=items.findIndex(x=>!x.result); if(ni>=0){const el=document.getElementById('cj-cz-'+ni);if(el)el.focus();} });
+  }
+  clozeBack(){ const s=this.state; this.startTimer(s.elapsed); this.setState({view:'drill',cloze:null},()=>{const ni=s.dResult.findIndex(r=>!r); const el=document.getElementById('cj-inp-'+(ni>=0?ni:0)); if(el)el.focus();}); }
+  clozeRegen(){ const c=this.state.cloze; if(!c)return; this.setState({cloze:{...c,items:[],busy:true}}); this.genCloze(c.verb,c.tense,c.pIdx,c.form); }
+
+  // ---------- quiz engine ----------
+  buildArticleItems(preferNew){
+    const s=this.state; const X=this.X;
+    const all=[]; const seen=new Set();
+    const add=(w)=>{ if(!seen.has(w.w)){seen.add(w.w); all.push(w);} };
+    (preferNew?this.shuffle(s.artGen):[]).forEach(add);
+    this.shuffle([...X.ARTICLE_SEED,...s.artGen,...s.myWords]).forEach(add);
+    return all.slice(0,10).map(w=>({q:'___ '+w.w, sub:w.en||'', o:['el','la'], a:w.art, ex:w.note||null, link:'https://www.spanishdict.com/translate/'+encodeURIComponent(w.w), word:{w:w.w,art:w.art,en:w.en||''}}));
+  }
+  buildExam(){
+    const X=this.X, M=this.M, trr=this.tr();
+    const items=[];
+    const verbs=this.sample(M.VERB_LIST,6);
+    for(const v of verbs){ const t=this.sample(M.TENSES,1)[0]; const pi=Math.floor(Math.random()*M.VERBS[v][t].length);
+      const ans=M.VERBS[v][t][pi];
+      const pool=new Set(); M.TENSES.forEach(tt=>M.VERBS[v][tt].forEach(f=>{if(this.norm(f)!==this.norm(ans))pool.add(f);}));
+      const o=this.shuffle([ans,...this.sample([...pool],3)]);
+      items.push({q:M.PRONOUNS[t][pi]+' · '+v, sub:M.TENSE_LABELS[t]+' — '+(M.VERBS[v].en||''), o, a:ans, ex:null, tag:trr.tabConjugar});
+    }
+    const tag=(arr,n,label)=>this.sample(arr,n).map(it=>({...it, o:it.o.slice(), tag:label}));
+    const artAll=[...X.ARTICLE_SEED,...X.ARTICLE_POOL];
+    this.sample(artAll,4).forEach(w=>items.push({q:'___ '+w.w, sub:w.en, o:['el','la'], a:w.art, ex:w.note, tag:trr.tabArticulos}));
+    items.push(...tag(X.POR_PARA,4,trr.prepPorPara));
+    items.push(...tag(X.TIEMPO,3,trr.prepTiempo));
+    items.push(...tag(X.COMUNES,3,trr.prepComunes));
+    if(X.REGIMEN) items.push(...tag(X.REGIMEN,2,trr.prepRegimen||'de / para + infinitivo'));
+    items.push(...tag(X.ALGUN,3,trr.tabAlgun));
+    items.push(...tag(X.SER_ESTAR,3,trr.tabSerEstar));
+    items.push(...tag(X.NORMAS,3,trr.tabNormas));
+    items.push(...tag(X.PERIFRASIS,2,trr.tabPerifrasis));
+    items.push(...tag(X.IMPPRON,2,trr.tabImpPron));
+    items.push(...tag(X.PRONOMBRES,2,trr.tabPronombres));
+    return this.shuffle(items).map(it=>({...it,o:this.shuffle(it.o)}));
+  }
+  // ---------- real-time AI question generation ----------
+  topicMeta(pool){
+    const X=this.X;
+    const M={
+      porpara:{label:'por vs para', rules:X.POR_PARA_RULES.es},
+      tiempo:{label:'preposiciones de tiempo (desde, desde hace, hace…que, durante, dentro de, en)', rules:X.TIEMPO_RULES.es},
+      comunes:{label:'preposiciones comunes (a, de, en, con) y combinaciones verbo+preposición', rules:X.COMUNES_RULES.es},
+      regimen:{label:'régimen preposicional con infinitivo: sustantivo/adjetivo + de + infinitivo (manera de, difícil de, ganas de), para + infinitivo (finalidad) y verbo + preposición + infinitivo (tratar de, empezar a, pensar en, soñar con)', rules:X.REGIMEN_RULES.es},
+      algun:{label:'algún vs ningún, alguien/nadie, algo/nada', rules:X.ALGUN_RULES.es},
+      serestar:{label:'ser vs estar', rules:X.SER_ESTAR_RULES.es},
+      normas:{label:'normas, hábitos y consejos (se prohíbe, es obligatorio, se + verbo, soler + infinitivo)', rules:X.NORMAS_RULES.es},
+      perifrasis:{label:'perífrasis verbales de duración (llevar, seguir, dejar de, empezar a, volver a, acabar de, haber estado + gerundio)', rules:X.PERIFRASIS_RULES.es},
+      imppron:{label:'imperativo y colocación de pronombres (afirmativo vs negativo)', rules:X.IMPPRON_RULES.es},
+      pronombres:{label:'pronombres de objeto directo e indirecto (lo, la, le, los, las, les) y la combinación se lo/se la', rules:X.PRONOMBRES_RULES.es},
+      examen:{label:'gramática española general: conjugación de verbos, género de sustantivos, preposiciones, indefinidos, ser/estar, normas y hábitos, perífrasis, imperativo y pronombres', rules:[]}
+    };
+    return M[pool];
+  }
+  async genPoolAI(pool){
+    if(this.state.quizBusy)return;
+    const trr=this.tr(); const meta=this.topicMeta(pool); if(!meta)return;
+    this.setState({quizBusy:true});
+    try{
+      const rulesTxt=meta.rules.map(r=>r[0]+': '+r[1]).join(' | ');
+      const prompt='Genera 10 preguntas de opción múltiple en español (nivel A2-B1) para practicar: '+meta.label+(rulesTxt?('. Reglas de referencia: '+rulesTxt):'')+'. Cada pregunta es una frase natural con un espacio en blanco "___" (o una pregunta corta) y trae 3 o 4 opciones donde solo una es correcta. Varía sujetos y contextos, no repitas siempre las mismas frases. Devuelve SOLO JSON: [{"q":"frase con ___","o":["opcion1","opcion2","opcion3"],"a":"opcion correcta (debe coincidir exactamente con una de o)","ex":"explicación breve en español de la regla"}]';
+      const arr=await this.ai(prompt,2000);
+      const items=(Array.isArray(arr)?arr:[]).filter(x=>x&&typeof x.q==='string'&&Array.isArray(x.o)&&x.o.length>=2&&x.o.some(o=>this.norm(o)===this.norm(x.a))).slice(0,10)
+        .map(x=>{const a=x.o.find(o=>this.norm(o)===this.norm(x.a))||x.a; return {q:x.q,o:x.o.slice(),a,ex:{es:x.ex||'',en:x.ex||''}};});
+      if(!items.length) throw new Error('empty');
+      this.setState({quiz:{pool,items:items.map(it=>({...it,o:this.shuffle(it.o)})),idx:0,picked:null,correct:0,xpPer:pool==='examen'?10:6,done:false},quizBusy:false});
+    }catch(e){
+      this.setState({quizBusy:false},()=>{this.showToast(trr.aiOffline);this.startQuiz(pool);});
+    }
+  }
+  startQuiz(pool,preferNew){
+    const X=this.X; if(!X)return;
+    let items=[],xpPer=6;
+    const mk=arr=>this.shuffle(arr).slice(0,10).map(it=>({...it,o:this.shuffle(it.o)}));
+    if(pool==='articulos') items=this.buildArticleItems(preferNew);
+    else if(pool==='porpara') items=mk(X.POR_PARA);
+    else if(pool==='tiempo') items=mk(X.TIEMPO);
+    else if(pool==='comunes') items=mk(X.COMUNES);
+    else if(pool==='regimen') items=mk(X.REGIMEN||[]);
+    else if(pool==='algun') items=mk(X.ALGUN);
+    else if(pool==='serestar') items=mk(X.SER_ESTAR);
+    else if(pool==='normas') items=mk(X.NORMAS);
+    else if(pool==='perifrasis') items=mk(X.PERIFRASIS);
+    else if(pool==='imppron') items=mk(X.IMPPRON);
+    else if(pool==='pronombres') items=mk(X.PRONOMBRES);
+    else if(pool==='examen'){ items=this.buildExam(); xpPer=10; }
+    this.setState({quiz:{pool,items,idx:0,picked:null,correct:0,xpPer,done:false}});
+  }
+  quizPick(op){
+    const q=this.state.quiz; if(!q||q.picked)return;
+    const it=q.items[q.idx]; const ok=op===it.a;
+    let xp=this.state.xp; if(ok){xp+=q.xpPer; this.sCorrect();} else this.sWrong();
+    this.setState({quiz:{...q,picked:op,correct:q.correct+(ok?1:0)},xp},()=>this.save());
+  }
+  quizNext(){
+    const q=this.state.quiz; if(!q)return;
+    if(q.idx+1<q.items.length) this.setState({quiz:{...q,idx:q.idx+1,picked:null}});
+    else { this.setState({quiz:{...q,done:true}},()=>{ this.sDone(q.correct/q.items.length>=0.8); this.save(); }); }
+  }
+
+  // ---------- articles ----------
+  async genArticles(){
+    if(this.state.artBusy)return;
+    const trr=this.tr();
+    this.setState({artBusy:true,artMsg:''});
+    const known=[...this.X.ARTICLE_SEED,...this.state.artGen,...this.state.myWords].map(w=>w.w);
+    try{
+      const arr=await this.ai('Genera 6 sustantivos españoles cuyo género gramatical suele confundir a estudiantes (como "el mapa", "la mano"). NO uses estas palabras: '+known.join(', ')+'. Devuelve JSON: [{"w":"palabra sin artículo","art":"el|la","en":"traducción inglesa","note_es":"regla o truco breve","note_en":"same tip in English"}]',1200);
+      const items=(Array.isArray(arr)?arr:[]).filter(x=>x&&x.w&&(x.art==='el'||x.art==='la')).map(x=>({w:String(x.w).toLowerCase().trim(),art:x.art,en:x.en||'',note:{es:x.note_es||'',en:x.note_en||x.note_es||''}}));
+      if(!items.length)throw new Error('empty');
+      this.setState({artGen:[...this.state.artGen,...items],artBusy:false},()=>this.startQuiz('articulos',true));
+    }catch(e){
+      const seen=new Set(known);
+      const fresh=this.shuffle(this.X.ARTICLE_POOL.filter(w=>!seen.has(w.w))).slice(0,6);
+      this.setState({artGen:[...this.state.artGen,...fresh],artBusy:false,artMsg:fresh.length?trr.aiOffline:''},()=>this.startQuiz('articulos',true));
+    }
+  }
+  openArtList(){ this.setState({artListOpen:true}); }
+  closeArtList(){ this.setState({artListOpen:false}); }
+  starWord(word){
+    const s=this.state; if(s.myWords.some(w=>w.w===word.w))return;
+    this.setState({myWords:[...s.myWords,word]},()=>{this.save();this.showToast(this.tr().artStarred||'★');});
+  }
+  addManualWord(){
+    const s=this.state; const w=this.norm(s.artInput).replace(/^(el|la)\s+/,'');
+    if(!w)return; if(s.myWords.some(x=>x.w===w)){this.setState({artInput:''});return;}
+    this.setState({myWords:[...s.myWords,{w,art:s.artInputArt,en:''}],artInput:''},()=>{this.save();this.showToast(this.tr().artStarred||'★');});
+  }
+
+  // ---------- vocab ----------
+  async genVocab(){
+    const s=this.state; const topic=s.vocTopic.trim(); const trr=this.tr();
+    if(!topic||s.vocBusy)return;
+    this.setState({vocBusy:true,vocMsg:'',vocResult:null});
+    try{
+      const r=await this.ai('Genera 10 palabras de vocabulario español útiles sobre el tema "'+topic+'" para un estudiante de nivel intermedio. Incluye sustantivos con su artículo, y algún verbo o expresión útil. Devuelve JSON: {"items":[{"es":"palabra con artículo si es sustantivo","en":"traducción","ej":"frase de ejemplo corta en español"}]}',2000);
+      const items=((r&&r.items)||[]).filter(x=>x&&x.es).slice(0,12).map(x=>({es:x.es,en:x.en||'',ej:x.ej||''}));
+      if(!items.length)throw new Error('empty');
+      this.setState({vocBusy:false,vocResult:{topic,items}});
+    }catch(e){ this.setState({vocBusy:false,vocMsg:trr.aiOffline+' '+(trr.nbError||'')}); }
+  }
+  saveVocList(){
+    const s=this.state; if(!s.vocResult)return;
+    if(s.vocLists.some(l=>l.topic===s.vocResult.topic)){this.showToast(this.tr().vocSaved);return;}
+    this.setState({vocLists:[...s.vocLists,s.vocResult]},()=>{this.save();this.showToast(this.tr().vocSaved);});
+  }
+
+  // ---------- sentir / parecer ----------
+  svSets(){
+    const X=this.X, d=this.state.svData;
+    if(d) return d;
+    return {fill:[{key:'f0',titleKey:'svFillSentir',items:(X&&X.SENTIR_FILL)||[]},{key:'f1',titleKey:'svFillParecer',items:(X&&X.PARECER_FILL)||[]},{key:'f2',titleKey:'svFillMix',items:(X&&X.SENTIR_MIX_FILL)||[]}], mc:(X&&X.SENTIR_MC)||[], trans:(X&&X.SENTIR_TRANS)||[]};
+  }
+  svNorm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,;:"'«»]/g,'').replace(/\s+/g,' ').trim(); }
+  svSetVal(id,v){ this.setState({svVals:{...this.state.svVals,[id]:v}}); }
+  svCheckItem(id,ans,alts){
+    const s=this.state; if(s.svRes[id])return;
+    const val=s.svVals[id]||''; if(!val.trim())return;
+    const ok=[ans,...(alts||[])].some(a=>this.svNorm(a)===this.svNorm(val));
+    if(ok)this.sCorrect(); else this.sWrong();
+    this.setState({svRes:{...s.svRes,[id]:ok?'correct':'wrong'}, xp:s.xp+(ok?8:0)},()=>this.save());
+  }
+  svPick(id,op,ans){
+    const s=this.state; if(s.svRes[id])return;
+    const ok=this.svNorm(op)===this.svNorm(ans);
+    if(ok)this.sCorrect(); else this.sWrong();
+    this.setState({svVals:{...s.svVals,[id]:op}, svRes:{...s.svRes,[id]:ok?'correct':'wrong'}, xp:s.xp+(ok?8:0)},()=>this.save());
+  }
+  svReset(){ this.setState({svVals:{},svRes:{}}); }
+  async svGen(){
+    if(this.state.svBusy)return;
+    const X=this.X, trr=this.tr();
+    this.setState({svBusy:true});
+    try{
+      const r=await this.ai('Genera ejercicios nuevos (nivel A2-B1) para practicar la diferencia entre SENTIR (percepción externa o lamentar: siento frío, lo siento), SENTIRSE (estado interno + adjetivo/adverbio: me siento cansado), PARECER (opinión o impresión: me parece bien, parece cansado) y PARECERSE A (parecido físico o de carácter: se parece a su padre). Frases naturales y variadas, con sujetos distintos y varios tiempos verbales. Devuelve SOLO JSON: {"fill_sentir":[{"q":"frase con ___","hint":"(sentir/sentirse, persona)","a":"forma correcta","ex":"explicación breve en español"}],"fill_parecer":[10 igual pero parecer/parecerse],"fill_mixed":[10 mezclando los cuatro verbos],"mc":[{"q":"frase con ___","o":["4 opciones"],"a":"opción correcta exacta","ex":"explicación breve"}],"trans":[{"en":"frase en inglés","a":"traducción al español","ex":"explicación breve"}]} con 10 elementos en cada lista.',4000);
+      const fx=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.q==='string'&&x.q.includes('___')&&x.a).slice(0,10).map(x=>({q:x.q,hint:x.hint||'',a:String(x.a),ex:{es:x.ex||'',en:x.ex||''}}));
+      const mc=(Array.isArray(r&&r.mc)?r.mc:[]).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length>=2&&x.o.some(o=>this.svNorm(o)===this.svNorm(x.a))).slice(0,10)
+        .map(x=>({q:x.q,o:this.shuffle(x.o.slice()),a:x.o.find(o=>this.svNorm(o)===this.svNorm(x.a)),ex:{es:x.ex||'',en:x.ex||''}}));
+      const tr2=(Array.isArray(r&&r.trans)?r.trans:[]).filter(x=>x&&x.en&&x.a).slice(0,10).map(x=>({en:x.en,a:String(x.a),alt:[],ex:{es:x.ex||'',en:x.ex||''}}));
+      const g0=fx(r&&r.fill_sentir), g1=fx(r&&r.fill_parecer), g2=fx(r&&r.fill_mixed);
+      if(!g0.length&&!g1.length&&!g2.length&&!mc.length) throw new Error('empty');
+      this.setState({svBusy:false, svVals:{}, svRes:{}, svData:{
+        fill:[{key:'f0',titleKey:'svFillSentir',items:g0.length?g0:((X&&X.SENTIR_FILL)||[])},{key:'f1',titleKey:'svFillParecer',items:g1.length?g1:((X&&X.PARECER_FILL)||[])},{key:'f2',titleKey:'svFillMix',items:g2.length?g2:((X&&X.SENTIR_MIX_FILL)||[])}],
+        mc:mc.length?mc:((X&&X.SENTIR_MC)||[]), trans:tr2.length?tr2:((X&&X.SENTIR_TRANS)||[])}});
+    }catch(e){
+      this.setState({svBusy:false, svVals:{}, svRes:{}, svData:{
+        fill:[{key:'f0',titleKey:'svFillSentir',items:this.shuffle((X&&X.SENTIR_FILL)||[])},{key:'f1',titleKey:'svFillParecer',items:this.shuffle((X&&X.PARECER_FILL)||[])},{key:'f2',titleKey:'svFillMix',items:this.shuffle((X&&X.SENTIR_MIX_FILL)||[])}],
+        mc:this.shuffle((X&&X.SENTIR_MC)||[]).map(it=>({...it,o:this.shuffle(it.o)})), trans:this.shuffle((X&&X.SENTIR_TRANS)||[])}},()=>this.showToast(trr.aiOffline));
+    }
+  }
+  svVerbsUsed(){
+    const txt=this.state.svChat.filter(m=>m.role==='user').map(m=>this.svNorm(m.content)).join(' ');
+    const sentirse=/\b(me|te|se|nos|os) (siento|sientes|siente|sentimos|sentis|sienten|senti|sintio|sentia|sentiamos|sintieron|sentire)/.test(txt);
+    const parecerse=/\b(me parezco|te pareces|nos parecemos|os pareceis|se parece a|se parecen a|se parecen\b|se parecia|se parecieron)/.test(txt);
+    let rest=txt.replace(/\b(me|te|se|nos|os) (siento|sientes|siente|sentimos|sentis|sienten|senti|sintio|sentia|sentiamos|sintieron|sentire)/g,' ')
+                .replace(/\b(me parezco|te pareces|nos parecemos|os pareceis|se parece a|se parecen a|se parecen|se parecia|se parecieron)/g,' ');
+    const sentir=/\b(siento|sientes|siente|sentimos|sentis|sienten|senti|sintio|sentimos|sintieron|sentir)\b/.test(rest);
+    const parecer=/\b(parece|parecen|pareces|parezco|parecemos|pareceis|parecio|parecia|parecer)\b/.test(rest);
+    return {sentir,sentirse,parecer,parecerse};
+  }
+  svChatSend(){
+    const s=this.state; const msg=s.svChatIn.trim(); if(!msg||s.svChatBusy)return;
+    const trr=this.tr();
+    const msgs=[...s.svChat,{role:'user',content:msg}];
+    this.setState({svChat:msgs,svChatIn:'',svChatBusy:true},()=>this.svScroll());
+    const sys='Eres un tutor de español cálido y breve. Estás haciendo una conversación guiada con un estudiante (A2-B1) para que use de forma natural los cuatro verbos: sentir, sentirse, parecer y parecerse. Habla SOLO en español sencillo, máximo 60 palabras. En cada turno: (1) reacciona a lo que dice, (2) corrige con cariño cualquier error con estos verbos explicando en una línea por qué, (3) haz UNA pregunta que le empuje a usar un verbo que todavía no haya usado (por ejemplo: ¿a quién te pareces en tu familia? ¿cómo te sientes hoy? ¿qué te parece…? ¿qué sientes cuando…?). No uses listas ni markdown.';
+    const hist=msgs.slice(-12).map(m=>({role:m.role,content:m.content}));
+    (async()=>{
+      try{
+        if(!(window.claude&&window.claude.complete)) throw new Error('no-ai');
+        const r=await window.claude.complete({messages:hist,system:sys,max_tokens:500});
+        this.setState({svChat:[...this.state.svChat,{role:'assistant',content:String(r)}],svChatBusy:false},()=>this.svScroll());
+      }catch(e){
+        this.setState({svChat:[...this.state.svChat,{role:'assistant',content:trr.nbError}],svChatBusy:false},()=>this.svScroll());
+      }
+    })();
+  }
+  mapPickIrr(tense, verb){
+    const cur=this.state.mapIrr||{};
+    this.setState({mapIrr:{...cur,[tense]: cur[tense]===verb?'':verb}});
+  }
+
+  // ---------- topic tabs (verbos de cambio · también/tampoco) ----------
+  tpReset(key){
+    const vals={...this.state.svVals}, res={...this.state.svRes};
+    Object.keys(res).forEach(k=>{ if(k.indexOf(key+'-')===0){ delete res[k]; delete vals[k]; } });
+    this.setState({svVals:vals, svRes:res});
+  }
+  async tpGen(key){
+    if(this.state.tpBusy) return;
+    const topic=(this.X&&this.X.TOPICS)?this.X.TOPICS[key]:null; if(!topic) return;
+    const trr=this.tr();
+    this.setState({tpBusy:key});
+    try{
+      const r=await this.ai(topic.ai, 2600);
+      const mc=(Array.isArray(r&&r.mc)?r.mc:[]).filter(x=>x&&x.q&&Array.isArray(x.o)&&x.o.length>=2&&x.o.some(o=>this.svNorm(o)===this.svNorm(x.a))).slice(0,10)
+        .map(x=>({q:x.q,o:this.shuffle(x.o.slice()),a:x.o.find(o=>this.svNorm(o)===this.svNorm(x.a)),ex:{es:x.ex||'',en:x.ex||''}}));
+      const fill=(Array.isArray(r&&r.fill)?r.fill:[]).filter(x=>x&&typeof x.q==='string'&&x.q.includes('___')&&x.a).slice(0,10)
+        .map(x=>({q:x.q,hint:x.hint||'',a:String(x.a),alt:[],ex:{es:x.ex||'',en:x.ex||''}}));
+      if(!mc.length&&!fill.length) throw new Error('empty');
+      this.setState({tpData:{...this.state.tpData,[key]:{mc:mc.length?mc:topic.mc, fill:fill.length?fill:topic.fill}}, tpBusy:''},()=>this.tpReset(key));
+    }catch(e){
+      this.setState({tpBusy:''});
+      this.showToast(trr.aiOffline||'AI offline');
+    }
+  }
+
+  svScroll(){ setTimeout(()=>{const el=document.getElementById('sv-chat-scroll'); if(el)el.scrollTop=el.scrollHeight;},60); }
+
+  // ---------- historias con huecos ----------
+  hsParse(text){
+    const parts=[], re=/\[([^\]]+)\]/g; let last=0, m, i=0;
+    while((m=re.exec(text))){
+      if(m.index>last) parts.push({text:text.slice(last,m.index)});
+      const f=m[1].split('|');
+      parts.push({blank:true, i:i++, a:(f[0]||'').trim(), h:(f[1]||'').trim(), c:(f[2]||'').trim(), ex:(f[3]||'').trim(),
+        alt:(f[4]||'').split(';').map(x=>x.trim()).filter(Boolean)});
+      last=re.lastIndex;
+    }
+    if(last<text.length) parts.push({text:text.slice(last)});
+    return parts;
+  }
+  hsStories(){
+    const X=this.X; const fixed=((X&&X.HISTORIAS)||[]).map(s=>({id:s.id, title:s.title, focus:s.focus, text:s.text, ai:false}));
+    return fixed.concat(this.state.hsGen||[]);
+  }
+  hsCurrent(){ const all=this.hsStories(); if(!all.length) return null; const i=Math.min(this.state.hsIdx,all.length-1); return all[i]; }
+  hsId(st,b){ return 'hs-'+st.id+'-'+b.i; }
+  hsJudge(b,val){
+    const answers=[b.a].concat(b.alt||[]);
+    const v=String(val||'').trim().toLowerCase().replace(/\s+/g,' ');
+    const ok=answers.some(a=>this.svNorm(a)===this.svNorm(v));
+    const exact=answers.some(a=>a.toLowerCase()===v);
+    return {ok, acc:ok&&!exact};
+  }
+  hsCheck(st,b){
+    const s=this.state, id=this.hsId(st,b); if(s.svRes[id]) return;
+    const val=s.svVals[id]||''; if(!val.trim()) return;
+    const j=this.hsJudge(b,val);
+    this.setState({svRes:{...s.svRes,[id]:j.ok?'correct':'wrong'}, hsAcc:{...s.hsAcc,[id]:j.acc}, xp:s.xp+(j.ok?8:0)},()=>this.save());
+  }
+  hsCheckAll(st){
+    const s=this.state, res={...s.svRes}, acc={...s.hsAcc}; let gained=0, any=false;
+    this.hsParse(st.text).filter(p=>p.blank).forEach(b=>{
+      const id=this.hsId(st,b); if(res[id]) return; const val=s.svVals[id]||''; if(!val.trim()) return;
+      const j=this.hsJudge(b,val); res[id]=j.ok?'correct':'wrong'; acc[id]=j.acc; if(j.ok) gained+=8; any=true;
+    });
+    if(!any){ this.showToast(s.lang==='en'?'Fill in some blanks first':'Rellena algún hueco primero'); return; }
+    this.setState({svRes:res, hsAcc:acc, xp:s.xp+gained},()=>this.save());
+  }
+  hsReset(st){
+    const pre='hs-'+st.id+'-', vals={...this.state.svVals}, res={...this.state.svRes}, acc={...this.state.hsAcc};
+    Object.keys(res).forEach(k=>{ if(k.indexOf(pre)===0){ delete res[k]; } });
+    Object.keys(vals).forEach(k=>{ if(k.indexOf(pre)===0){ delete vals[k]; } });
+    Object.keys(acc).forEach(k=>{ if(k.indexOf(pre)===0){ delete acc[k]; } });
+    this.setState({svVals:vals, svRes:res, hsAcc:acc});
+  }
+  async hsGenerate(){
+    if(this.state.hsBusy) return;
+    const trr=this.tr(), T=(this.X&&this.X.HIST_TENSES)||{};
+    this.setState({hsBusy:true});
+    const prompt='Escribe una historia COMPLETAMENTE NUEVA y original (nivel B1, 90-140 palabras, tema cotidiano y variado: viajes, trabajo, amigos, comida, ciudad…) en español de España, con 10 huecos de verbos conjugados. '
+      +'Mezcla tiempos: presente, pretérito indefinido, pretérito imperfecto, pretérito perfecto, pluscuamperfecto, futuro, condicional, imperativo (afirmativo y negativo), presente de subjuntivo e imperfecto de subjuntivo. Usa al menos 2 subjuntivos y 1 imperativo. El contexto debe dejar claro qué tiempo va en cada hueco. '
+      +'Marca cada hueco DENTRO del texto con este formato exacto: [respuesta|infinitivo, persona|código|explicación breve en español|alternativas separadas por ;]. '
+      +'Códigos válidos: pres, ind, imp, perf, plus, fut, cond, impv, impn, subj, subji. La persona solo si no es obvia (yo, tú, nosotros…). No uses corchetes para nada más. '
+      +'Ejemplo: Cuando [llegues|llegar, tú|subj|Cuando + futuro → subjuntivo.|] a casa, [llámame|llamar + me, tú|impv|Imperativo con pronombre pegado.|]. '
+      +'Devuelve SOLO JSON: {"title":"título corto","focus":"tiempos principales en pocas palabras","text":"la historia con los huecos marcados"}';
+    try{
+      const r=await this.ai(prompt, 2200);
+      const text=String((r&&r.text)||'');
+      const blanks=this.hsParse(text).filter(p=>p.blank&&p.a&&T[p.c]);
+      const allValid=this.hsParse(text).filter(p=>p.blank).every(p=>p.a&&T[p.c]);
+      if(blanks.length<5||!allValid) throw new Error('bad-story');
+      const st={id:'ai'+Date.now().toString(36), title:{es:String(r.title||'Historia nueva'),en:String(r.title||'New story')}, focus:{es:String(r.focus||''),en:String(r.focus||'')}, text, ai:true};
+      const gen=(this.state.hsGen||[]).concat([st]).slice(-12);
+      const idx=((this.X&&this.X.HISTORIAS)||[]).length+gen.length-1;
+      this.setState({hsGen:gen, hsIdx:idx, hsBusy:false},()=>this.save());
+    }catch(e){
+      this.setState({hsBusy:false});
+      this.showToast(trr.aiOffline||'AI offline');
+    }
+  }
+
+  // ---------- notebook ----------
+  nbSend(){
+    const s=this.state; const msg=s.nbInput.trim(); if(!msg||s.nbBusy)return;
+    const trr=this.tr();
+    const msgs=[...s.nbMsgs,{role:'user',content:msg}];
+    this.setState({nbMsgs:msgs,nbInput:'',nbBusy:true},()=>this.nbScroll());
+    const tabLabel=(trr['tab'+s.tab.charAt(0).toUpperCase()+s.tab.slice(1)])||s.tab;
+    const sys='Eres un tutor de español paciente, cálido y experto para un estudiante autodidacta. Da respuestas breves (máx ~120 palabras), claras y con 1-2 ejemplos. '+(s.lang==='en'?'Answer in ENGLISH (the student is tired today); keep Spanish only in the examples.':'Responde en español sencillo.')+' Contexto: el estudiante usa una app de práctica de español (sección actual: '+tabLabel+').';
+    const hist=msgs.slice(-12).map(m=>({role:m.role,content:m.content}));
+    (async()=>{
+      try{
+        if(!(window.claude&&window.claude.complete)) throw new Error('no-ai');
+        const r=await window.claude.complete({messages:hist,system:sys,max_tokens:700});
+        this.setState({nbMsgs:[...this.state.nbMsgs,{role:'assistant',content:String(r)}],nbBusy:false},()=>{this.save();this.nbScroll();if(this.state.nbAutoSpeak)this.speak(String(r).replace(/[*_#`]/g,''));});
+      }catch(e){
+        this.setState({nbMsgs:[...this.state.nbMsgs,{role:'assistant',content:trr.nbError}],nbBusy:false},()=>this.nbScroll());
+      }
+    })();
+  }
+  nbScroll(){ setTimeout(()=>{const el=document.getElementById('nb-chat-scroll'); if(el)el.scrollTop=el.scrollHeight;},60); }
+  nbNotesChange(v){
+    this.setState({nbNotes:v});
+    if(this._nt)clearTimeout(this._nt);
+    this._nt=setTimeout(()=>{ this.save(); this.setState({nbSavedShow:true}); setTimeout(()=>this.setState({nbSavedShow:false}),1200); },700);
+  }
+
+  // ---------- render ----------
+  renderVals(){
+    const s=this.state, M=this.M, X=this.X, trr=this.tr();
+    const level=Math.floor(s.xp/100)+1, levelPct=s.xp%100;
+    const hr=new Date().getHours();
+    const out={ loaded:s.loaded, notLoaded:!s.loaded, tr:trr,
+      level, levelPct, bestStreak:s.bestStreak,
+      greeting: hr<12?(trr.greetingM||''):hr<19?(trr.greetingT||''):(trr.greetingN||''),
+      langEsBg:s.lang==='es'?'var(--solid)':'transparent', langEsFg:s.lang==='es'?'#fff':'var(--ink2)',
+      langEnBg:s.lang==='en'?'var(--solid)':'transparent', langEnFg:s.lang==='en'?'#fff':'var(--ink2)',
+      theme:s.theme||'light', themeIcon:s.theme==='dark'?'☀️':'🌙',
+      themeTitle:s.lang==='en'?(s.theme==='dark'?'Light mode':'Dark mode'):(s.theme==='dark'?'Modo claro':'Modo oscuro'),
+      onTheme:()=>this.toggleTheme(),
+      onLangEs:()=>this.setState({lang:'es'},()=>this.save()), onLangEn:()=>this.setState({lang:'en'},()=>this.save()),
+      isConjugar:s.tab==='conjugar', isMapas:s.tab==='mapas', isArticulos:s.tab==='articulos', isPreposiciones:s.tab==='preposiciones', isVocabulario:s.tab==='vocabulario', isFrases:s.tab==='frases', isAlgun:s.tab==='algun', isSerEstar:s.tab==='serestar', isNormas:s.tab==='normas', isPerifrasis:s.tab==='perifrasis', isImpPron:s.tab==='imppron', isPronombres:s.tab==='pronombres', isExamen:s.tab==='examen',
+      isBoard:s.tab==='conjugar'&&s.view==='board', isDrill:s.tab==='conjugar'&&s.view==='drill', isRecap:s.tab==='conjugar'&&s.view==='recap', isCloze:s.tab==='conjugar'&&s.view==='cloze',
+      masteredCount:0, learningCount:0, overallPct:0, rows:[], shownCount:0, hasRows:false, noRows:false,
+      nbOpen:s.nbOpen, onNbToggle:()=>this.setState({nbOpen:!s.nbOpen},()=>this.nbScroll()),
+      toastOn:!!s.toast, toastMsg:s.toast,
+    };
+    if(!M||!X) return out;
+
+    // tabs
+    const tabDefs=[['conjugar',trr.tabConjugar],['mapas',trr.tabMapas||'Mapas de conjugación'],['historias',trr.tabHistorias||'Historias'],['articulos',trr.tabArticulos],['preposiciones',trr.tabPreposiciones],['vocabulario',trr.tabVocabulario],['frases',trr.tabFrases],['algun',trr.tabAlgun],['serestar',trr.tabSerEstar],['normas',trr.tabNormas],['perifrasis',trr.tabPerifrasis],['emociones',trr.tabEmociones||'Cap. 4 — Emociones'],['imppron',trr.tabImpPron],['pronombres',trr.tabPronombres],['sentir',trr.tabSentir||'Sentir / Parecer'],['tampoco',trr.tabTampoco||'También / Tampoco'],['cambio',trr.tabCambio||'Verbos de cambio'],['examen',trr.tabExamen]];
+    out.tabs=tabDefs.map(([k,l])=>{const on=s.tab===k;return {key:k,label:l,onClick:()=>this.setTab(k),bg:on?'var(--solid)':'var(--card)',bd:on?'var(--solid)':'var(--line)',fg:on?'#fff':'var(--ink2)'};});
+
+    // ----- conjugar -----
+    let mastered=0,learning=0; const total=M.VERB_LIST.length*M.TENSES.length;
+    for(const v of M.VERB_LIST)for(const t of M.TENSES){const st=this.cellState(v,t).state; if(st==='mastered')mastered++; else if(st==='learning')learning++;}
+    out.masteredCount=mastered; out.learningCount=learning; out.overallPct=Math.round(mastered/total*100);
+    const tdot={presente:'var(--terra)',indefinido:'var(--gold)',imperfecto:'var(--sage)',perfecto:'var(--blue)',futuro:'#B07FC4',imperativo:'var(--rose)',imperativoneg:'#A65858',subjpresente:'#7B68A6',condicional:'#3F97A8',subjimperfecto:'#9A6B4F'};
+    const tnote=(s.lang==='en'?(M.TENSE_NOTE_EN||{}):(M.TENSE_NOTE||{}));
+    const ntone={subjpresente:{bg:'var(--terra-soft)',fg:'var(--terra-d)'},condicional:{bg:'var(--gold-soft)',fg:'var(--gold-d)'},subjimperfecto:{bg:'var(--blue-soft)',fg:'var(--blue-d)'}};
+    const noteOf=t=>{const n=tnote[t];const tn=ntone[t]||{bg:'var(--cream2)',fg:'var(--ink2)'};return {hasNote:!!n,note:n||'',noteBg:tn.bg,noteFg:tn.fg};};
+    out.tenseChips=M.TENSES.filter(t=>t!=='imperativoneg').map(t=>{ const on=s.activeTenses.includes(t); return {key:t,label:M.TENSE_LABELS[t],desc:M.TENSE_DESC[t],dot:tdot[t]||'var(--ink3)', ...noteOf(t), onToggle:()=>this.toggleTense(t), bg:on?'var(--solid)':'var(--cream)', bd:on?'var(--solid)':'var(--line2)', fg:on?'#fff':'var(--ink2)'}; });
+    // ----- mapas de conjugación -----
+    out.mapCards=(M.CONJ_MAPS||[]).map(m=>{
+      const col=tdot[m.key]||m.dot||'var(--ink3)';
+      const tk=m.tense||m.key;
+      const n=tnote[m.key]||m.note;
+      const tn=ntone[m.key]||{bg:'var(--cream2)',fg:'var(--ink2)'};
+      const pickV=s.mapIrr[m.key]||'';
+      const V=(M.VERBS||{})[pickV];
+      const isImp=tk==='imperativo';
+      const prons=(M.PRONOUNS||{})[tk]||m.persons||[];
+      // regular pattern for the picked verb, to mark which forms deviate
+      let regs=[];
+      if(V&&!m.verb){
+        const base=pickV.endsWith('se')?pickV.slice(0,-2):pickV;
+        const cls=base.slice(-2);
+        let ci=m.cols.findIndex(c=>c.indexOf(cls)>=0&&c.indexOf('\u2212')<0);
+        if(ci<0) ci=m.cols.findIndex(c=>c.indexOf('-ar / -er / -ir')>=0);
+        if(ci<0) ci=0;
+        const stem=(tk==='futuro'||tk==='condicional')?base:base.slice(0,-2);
+        regs=m.cells.map(r=>{ const cell=(r[ci]||'').split(' / ')[0];
+          return cell.replace(/-([a-z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1]+)/g,(_,e)=>stem+e); });
+      }
+      const forms=V?(V[tk]||[]):[];
+      if(V&&m.verb){ // single-verb cards (could / should): compare against that verb's own regular root
+        const base=pickV.endsWith('se')?pickV.slice(0,-2):pickV;
+        regs=['\u00eda','\u00edas','\u00eda','\u00edamos','\u00edais','\u00edan'].map(e=>base+e);
+      }
+      const negs=(isImp&&V)?(V.imperativoneg||[]):[];
+      const irrRows=forms.map((f,i)=>{ const irr=!(regs[i]&&this.svNorm(regs[i])===this.svNorm(f));
+        return {key:i, p:prons[i]||'', f:isImp?(f+(negs[i]?'  \u00b7  '+negs[i]:'')):f,
+          irr:irr, c:irr?col:'var(--ink3)'}; });
+      return {key:m.key,label:m.label,desc:m.desc,formation:m.formation,example:m.example,exampleEn:m.exampleEn||'',
+        color:col, headBg:'var(--cream)', cellBg:'var(--cream)',
+        hasNote:!!n, note:n||'', noteBg:tn.bg, noteFg:tn.fg,
+        hasIrr:!!(m.irregulars&&m.irregulars.length), irrCount:(m.irregulars||[]).length,
+        irregulars:(m.irregulars||[]).map((v,i)=>{ const on=v===pickV;
+          return {key:i,v, bg:on?col:'var(--cream)', bd:on?col:'var(--line)', fg:on?'#fff':'var(--ink2)',
+            onClick:()=>this.mapPickIrr(m.key,v)}; }),
+        irrOpen:!!(pickV&&V), irrPick:pickV, irrPickEn:V?(V.en||''):'',
+        irrRows:irrRows,
+        irrWhy:s.lang==='en'?'Coloured forms break the regular pattern; grey ones follow it.':'En color, las formas que rompen el patr\u00f3n regular; en gris, las que lo siguen.',
+        onIrrClose:()=>this.mapPickIrr(m.key,pickV),
+        gridCols:'auto repeat('+m.cols.length+',minmax(0,1fr))',
+        heads:m.cols.map((t,i)=>({key:i,t})),
+        rows:m.persons.map((p,i)=>({key:i,p,pc:p==='vos'?'var(--terra-d)':'var(--ink3)',vals:(m.cells[i]||[]).map((v,j)=>({key:j,v}))}))};
+    });
+
+    const NP=M.NONPERSONAL_LABELS||{participio:trr.participioLabel,gerundio:trr.gerundioLabel};
+    { const on=!!s.vos, EN=s.lang==='en';
+      out.vos=on; out.vosTitle='Voseo';
+      out.vosNote=EN?'vos = tú in Argentina, Uruguay, Paraguay and Central America. Changes the present and the imperative.':'vos = tú en Argentina, Uruguay, Paraguay y Centroamérica. Cambia el presente y el imperativo.';
+      out.vosChip={label:(on?'✓ ':'')+(EN?'Show vos':'Mostrar vos'), onClick:()=>this.toggleVos(), bg:on?'var(--solid)':'var(--cream)', bd:on?'var(--solid)':'var(--line2)', fg:on?'#fff':'var(--ink2)'}; }
+    out.extraChips=(M.NONPERSONAL||['participio','gerundio']).map(k=>{ const on=s.activeExtra.includes(k); return {key:k,label:k==='participio'?trr.participioLabel:trr.gerundioLabel, onToggle:()=>this.toggleExtra(k), bg:on?'var(--solid)':'var(--cream)', bd:on?'var(--solid)':'var(--line2)', fg:on?'#fff':'var(--ink2)'}; });
+    out.cols=s.activeTenses.filter(t=>t!=='imperativoneg').map(t=>({key:t,label:M.TENSE_LABELS[t],desc:M.TENSE_DESC[t],...noteOf(t)})).concat(s.activeExtra.map(k=>({key:k,label:k==='participio'?trr.participioLabel:trr.gerundioLabel,desc:''})));
+    out.filterChips=[['all',trr.filterAll],['trouble',trr.filterMyList],['learning',trr.filterLearning],['mastered',trr.filterMastered],['new',trr.filterNew]].map(([k,l])=>{const on=s.rowFilter===k;return {key:k,label:l,onClick:()=>this.setState({rowFilter:k}),bg:on?'var(--terra)':'var(--cream)',bd:on?'var(--terra)':'var(--line2)',fg:on?'#fff':'var(--ink2)'};});
+    out.typeChips=[['all',trr.typeAll,''],['regular',trr.typeRegular,'var(--sage)'],['irregular',trr.typeIrregular,'var(--terra)'],['reflexive',trr.typeReflexive,'var(--blue)'],['gustar',trr.typeGustar,'#B07FC4']].map(([k,l,c])=>{const on=s.typeFilter===k;return {key:k,label:l,dot:c,hasDot:!!c,onClick:()=>this.setState({typeFilter:k,showAll:false}),bg:on?(c||'var(--solid)'):'var(--cream)',bd:on?(c||'var(--solid)'):'var(--line2)',fg:on?'#fff':'var(--ink2)'};});
+    out.sortChips=[['freq',trr.orderFreq],['az',trr.orderAZ],['weak',trr.orderWeak]].map(([k,l])=>{const on=s.sort===k;return {key:k,label:l,onClick:()=>this.setState({sort:k}),bg:on?'var(--solid)':'var(--cream)',bd:on?'var(--solid)':'var(--line2)',fg:on?'#fff':'var(--ink2)'};});
+    out.search=s.search; out.onSearch=e=>this.setState({search:e.target.value}); out.onStartRound=()=>this.startQuickRound();
+
+    if(out.isBoard){
+      const full=this.filteredVerbs(); out.shownCount=full.length; out.hasRows=full.length>0; out.noRows=full.length===0;
+      const list=s.showAll?full:full.slice(0,s.rowLimit);
+      out.canExpand=full.length>s.rowLimit;
+      out.expandLabel=s.showAll?trr.showLess:(trr.showAllBtn+' ('+full.length+')');
+      out.onToggleAll=()=>this.setState({showAll:!s.showAll});
+      const pal={ new:{bg:'var(--card)',bd:'var(--line2)',fg:'var(--ink)',dot:'var(--line2)'}, learning:{bg:'var(--gold-soft)',bd:'var(--gold-line)',fg:'var(--gold-d)',dot:'var(--gold)'}, mastered:{bg:'var(--sage-soft)',bd:'var(--sage-line)',fg:'var(--sage-d)',dot:'var(--sage)'} };
+      out.rows=list.map(v=>{ const verb=M.VERBS[v]; const starred=s.trouble.includes(v);
+        const cells=s.activeTenses.filter(t=>t!=='imperativoneg').map(t=>{ const cs=this.cellState(v,t); const p=pal[cs.state];
+          const stx=cs.state==='mastered'?trr.legendMastered:cs.state==='learning'?(cs.best+'/6'):trr.legendNew;
+          const sp=this.shortP(t);
+          const forms=verb[t].map((f,i)=>({key:i,p:sp[i],f, fNeg:t==='imperativo'?verb.imperativoneg[i]:null}));
+          return {key:t,bg:p.bg,bd:p.bd,fg:p.fg,dot:p.dot,forms, title:v+' · '+M.TENSE_LABELS[t]+' — '+stx+' · '+trr.playHint, onClick:()=>this.openDrill(v,t)}; });
+        const extraCells=s.activeExtra.map(k=>{ const lbl=k==='participio'?trr.participioLabel:trr.gerundioLabel;
+          return {key:k,bg:'var(--cream)',bd:'var(--line2)',fg:'var(--ink2)',dot:'transparent',forms:[{key:0,p:'',f:verb[k][0]}], title:v+' · '+lbl, onClick:()=>{}}; });
+        return {key:v,verb:v,en:verb.en,starred, star:starred?'★':'☆', starColor:starred?'var(--gold)':'var(--ink3)', onStar:()=>this.toggleTrouble(v), cells:cells.concat(extraCells)}; });
+    }
+
+    if(out.isDrill&&s.dVerb){
+      const prons=M.PRONOUNS[s.dTense];
+      out.dVerb=s.dVerb; out.dEn=M.VERBS[s.dVerb].en; out.dTenseLabel=M.TENSE_LABELS[s.dTense]; out.dTenseDesc=M.TENSE_DESC[s.dTense];
+      out.hearts=[0,1,2].map(i=>({key:i, ch:i<s.hearts?'♥':'♡', col:i<s.hearts?'var(--rose)':'var(--line2)'}));
+      out.streak=s.streak; out.elapsedFmt=this.fmtTime(s.elapsed);
+      out.resolvedCount=s.dResult.filter(r=>r).length + (s.dTense==='imperativo'?s.dResultNeg.filter(r=>r).length:0);
+      out.dTotal=prons.length + (s.dTense==='imperativo'?s.dResultNeg.length:0);
+      out.noVoiceOn=!this.hasSTT();
+      out.isImperativoDrill = s.dTense==='imperativo';
+      out.dTenseChips=M.TENSES.filter(t=>t!=='imperativoneg').map(t=>{ const on=t===s.dTense; return {key:t,label:M.TENSE_LABELS[t],onClick:()=>this.switchDrillTense(t),bg:on?'var(--solid)':'var(--cream)',bd:on?'var(--solid)':'var(--line2)',fg:on?'#fff':'var(--ink2)'}; });
+      const hasSTT=this.hasSTT();
+      out.drillRows=prons.map((p,i)=>{ const r=s.dResult[i]; const listening=s.micListening===i;
+        const box = r==='correct'?{bg:'var(--sage-soft)',bd:'var(--sage)',fg:'var(--sage-d)'} : r==='wrong'?{bg:'var(--terra-soft)',bd:'var(--terra)',fg:'var(--terra-d)'} : r==='revealed'?{bg:'var(--blue-soft)',bd:'var(--blue)',fg:'var(--blue-d)'} : {bg:'var(--card)',bd:'var(--line2)',fg:'var(--ink)'};
+        const note = r==='correct'?trr.nice : r==='wrong'?(trr.was+' «'+s.dNote[i]+'»') : r==='revealed'?('= '+s.dNote[i]) : '';
+        const noteColor = r==='correct'?'var(--sage-d)' : r==='wrong'?'var(--terra-d)' : 'var(--blue)';
+        let neg=null;
+        if(out.isImperativoDrill){
+          const rn=s.dResultNeg[i]; const listeningN=s.micListening==='neg'+i;
+          const boxN = rn==='correct'?{bg:'var(--sage-soft)',bd:'var(--sage)',fg:'var(--sage-d)'} : rn==='wrong'?{bg:'var(--terra-soft)',bd:'var(--terra)',fg:'var(--terra-d)'} : rn==='revealed'?{bg:'var(--blue-soft)',bd:'var(--blue)',fg:'var(--blue-d)'} : {bg:'var(--card)',bd:'var(--line2)',fg:'var(--ink)'};
+          const noteN = rn==='correct'?trr.nice : rn==='wrong'?(trr.was+' «'+s.dNoteNeg[i]+'»') : rn==='revealed'?('= '+s.dNoteNeg[i]) : '';
+          const noteColorN = rn==='correct'?'var(--sage-d)' : rn==='wrong'?'var(--terra-d)' : 'var(--blue)';
+          neg={value:s.dInputsNeg[i],bg:boxN.bg,bd:boxN.bd,fg:boxN.fg,note:noteN,noteColor:noteColorN,disabled:!!rn, anim: s.shakeIdxNeg===i?'cj-shake .42s ease':'none',
+            micIcon: !hasSTT?'🚫':listeningN?'⏺':'🎙', micBd: listeningN?'var(--terra)':'var(--line2)', micBg: listeningN?'var(--terra-soft)':'transparent', micFg: listeningN?'var(--terra-d)':'var(--ink3)',
+            onInput:e=>{const a=this.state.dInputsNeg.slice();a[i]=e.target.value;this.setState({dInputsNeg:a});}, onFocus:()=>this.setState({focusIdx:i,focusCol:'neg'}), onKey:e=>{if(e.key==='Enter'){e.preventDefault();this.checkOneNeg(i);}},
+            onMic:()=>{ if(!hasSTT)return; this.micListen({idx:'neg'+i}, (txt)=>{ const a=this.state.dInputsNeg.slice(); a[i]=txt; this.setState({dInputsNeg:a}); }); } };
+        }
+        return {key:i,idx:i,pronoun:p,value:s.dInputs[i],bg:box.bg,bd:box.bd,fg:box.fg,note,noteColor,disabled:!!r, anim: s.shakeIdx===i?'cj-shake .42s ease':'none', neg,
+          micIcon: !hasSTT?'🚫':listening?'⏺':'🎙', micBd: listening?'var(--terra)':'var(--line2)', micBg: listening?'var(--terra-soft)':'transparent', micFg: listening?'var(--terra-d)':'var(--ink3)',
+          onInput:e=>{const a=this.state.dInputs.slice();a[i]=e.target.value;this.setState({dInputs:a});}, onFocus:()=>this.setState({focusIdx:i,focusCol:'aff'}), onKey:e=>{if(e.key==='Enter'){e.preventDefault();this.checkOne(i);}}, onCloze:()=>this.openCloze(i),
+          onMic:()=>{ if(!hasSTT)return; this.micListen({idx:i}, (txt)=>{ const a=this.state.dInputs.slice(); a[i]=txt; this.setState({dInputs:a}); }); } }; });
+      out.onCheckAll=()=>this.checkAll(); out.onReveal=()=>this.revealAll(); out.onHint=()=>this.hint(); out.onBack=()=>this.toBoard();
+    }
+
+    if(out.isCloze&&s.cloze){
+      const c=s.cloze;
+      out.czMeta=c.form+' — '+c.verb+' · '+M.TENSE_LABELS[c.tense]+' · '+M.PRONOUNS[c.tense][c.pIdx];
+      out.czBusy=c.busy; out.czFallback=c.fallback; out.czRegenOn=!c.busy;
+      out.onClozeBack=()=>this.clozeBack(); out.onClozeRegen=()=>this.clozeRegen();
+      out.czItems=c.items.map((it,j)=>{ const r=it.result;
+        const box = r==='correct'?{bg:'var(--sage-soft)',bd:'var(--sage)',fg:'var(--sage-d)'} : r==='wrong'?{bg:'var(--terra-soft)',bd:'var(--terra)',fg:'var(--terra-d)'} : {bg:'var(--card)',bd:'var(--line2)',fg:'var(--ink)'};
+        return {key:j,idx:j,text:it.text,en:it.en,value:it.value,note:it.note,disabled:!!r,bg:box.bg,bd:box.bd,fg:box.fg, anim:'none',
+          noteColor:r==='correct'?'var(--sage-d)':'var(--terra-d)',
+          onInput:e=>{const cc=this.state.cloze; const items=cc.items.slice(); items[j]={...items[j],value:e.target.value}; this.setState({cloze:{...cc,items}});},
+          onKey:e=>{if(e.key==='Enter'){e.preventDefault();this.checkCloze(j);}} }; });
+    }
+
+    if(out.isRecap&&s.recap){ const r=s.recap;
+      out.recap=r; out.recapBig=r.correct+' / '+r.total; out.recapTimeFmt=this.fmtTime(r.time);
+      out.recapMsg = r.pct===100?trr.perfectMsg : r.pct>=67?trr.greatMsg : trr.keepMsg;
+      out.recapAnswers=r.answers.map((a,i)=>({key:i,pronoun:a.pronoun,answer:a.answer, mark:a.ok?'✓':'·', markColor:a.ok?'var(--sage-d)':'var(--ink3)', rowBg:a.ok?'var(--sage-soft)':'transparent'}));
+      const inList=s.trouble.includes(r.verb);
+      out.showAddTrouble = r.pct<67 && !inList && !r.added;
+      out.troubleAdded = inList || r.added;
+      out.onAgain=()=>this.openDrill(r.verb,r.tense); out.onNextVerb=()=>this.nextFromRecap(); out.onRecapBoard=()=>this.toBoard();
+      out.onAddTrouble=()=>{ this.toggleTrouble(r.verb); this.setState({recap:{...r,added:true}}); };
+    }
+
+    // ----- articles -----
+    out.isArticulosMain=s.tab==='articulos'&&!s.artListOpen; out.isArticulosList=s.tab==='articulos'&&s.artListOpen;
+    out.onArtGen=()=>this.genArticles(); out.artBusy=s.artBusy; out.artBtnOpacity=s.artBusy?0.6:1;
+    out.artGenLabel=s.artBusy?trr.artGenerating:trr.artGenerate;
+    out.artMsgOn=!!s.artMsg; out.artMsg=s.artMsg;
+    out.myWordsEmpty=s.myWords.length===0;
+    out.myWordsCount=s.myWords.length;
+    out.myWordsPreviewOn=s.myWords.length>0;
+    out.onArtListOpen=()=>this.openArtList(); out.onArtListClose=()=>this.closeArtList();
+    out.artViewAllLabel=trr.artViewAll+' ('+s.myWords.length+')';
+    const mkChip=(w,i)=>({key:w.w,label:w.art+' '+w.w+(w.en?' — '+w.en:''),href:'https://www.spanishdict.com/translate/'+encodeURIComponent(w.w),onDel:()=>{const mw=s.myWords.slice();mw.splice(i,1);this.setState({myWords:mw},()=>this.save());}});
+    out.myWordChipsPreview=s.myWords.slice(0,8).map(mkChip);
+    out.myWordChips=s.myWords.map(mkChip);
+    out.artInput=s.artInput; out.onArtInput=e=>this.setState({artInput:e.target.value});
+    out.onArtInputKey=e=>{if(e.key==='Enter'){e.preventDefault();this.addManualWord();}};
+    out.onArtAdd=()=>this.addManualWord();
+    out.artElBg=s.artInputArt==='el'?'var(--solid)':'transparent'; out.artElFg=s.artInputArt==='el'?'#fff':'var(--ink2)';
+    out.artLaBg=s.artInputArt==='la'?'var(--solid)':'transparent'; out.artLaFg=s.artInputArt==='la'?'#fff':'var(--ink2)';
+    out.onArtElSel=()=>this.setState({artInputArt:'el'}); out.onArtLaSel=()=>this.setState({artInputArt:'la'});
+
+    // ----- prepositions -----
+    out.prepChips=[['porpara',trr.prepPorPara],['tiempo',trr.prepTiempo],['comunes',trr.prepComunes],['regimen',trr.prepRegimen||(s.lang==='en'?'de / para + infinitive':'de / para + infinitivo')]].map(([k,l])=>{const on=s.prepMode===k;return {key:k,label:l,onClick:()=>this.setPrepMode(k),bg:on?'var(--terra)':'var(--card)',bd:on?'var(--terra)':'var(--line2)',fg:on?'#fff':'var(--ink2)'};});
+
+    // ----- rules -----
+    const ruleMap={preposiciones:{porpara:X.POR_PARA_RULES,tiempo:X.TIEMPO_RULES,comunes:X.COMUNES_RULES,regimen:X.REGIMEN_RULES}[s.prepMode],algun:X.ALGUN_RULES,serestar:X.SER_ESTAR_RULES,normas:X.NORMAS_RULES,perifrasis:X.PERIFRASIS_RULES,imppron:X.IMPPRON_RULES,pronombres:X.PRONOMBRES_RULES};
+    const rl=ruleMap[s.tab];
+    out.rulesOn=!!rl;
+    out.rulesList=rl?rl[s.lang].map((r,i)=>({key:i,t:r[0],d:r[1]})):[];
+
+    // ----- quiz -----
+    const q=s.quiz;
+    const poolLabels={articulos:trr.artTitle,porpara:trr.prepPorPara,tiempo:trr.prepTiempo,comunes:trr.prepComunes,regimen:(trr.prepRegimen||'de / para + infinitivo'),algun:trr.algTitle,serestar:trr.seTitle,normas:trr.normTitle,perifrasis:trr.periTitle,imppron:trr.impTitle,pronombres:trr.proTitle,examen:trr.exTitle};
+    const quizTabOk = (s.tab==='articulos'&&!s.artListOpen&&q&&q.pool==='articulos')||(s.tab==='preposiciones'&&q&&q.pool===s.prepMode)||(s.tab==='algun'&&q&&q.pool==='algun')||(s.tab==='serestar'&&q&&q.pool==='serestar')||(s.tab==='normas'&&q&&q.pool==='normas')||(s.tab==='perifrasis'&&q&&q.pool==='perifrasis')||(s.tab==='imppron'&&q&&q.pool==='imppron')||(s.tab==='pronombres'&&q&&q.pool==='pronombres')||(s.tab==='examen'&&q&&q.pool==='examen'&&s.examStage==='run');
+    out.examStartOn=s.tab==='examen'&&s.examStage==='start';
+    out.onExamStart=()=>{this.setState({examStage:'run'});this.startQuiz('examen');};
+    out.onExamStartAI=()=>{this.setState({examStage:'run'});this.genPoolAI('examen');};
+    out.examGenLabel=trr.examGenBtn; out.examGenOpacity=s.quizBusy?0.6:1;
+    out.quizOn=quizTabOk&&!q.done; out.quizDoneOn=quizTabOk&&q.done;
+    if(out.quizOn){
+      const it=q.items[q.idx];
+      out.quizProgress=(q.idx+1)+' / '+q.items.length; out.quizPct=Math.round(q.idx/q.items.length*100);
+      out.quizPoolLabel=it.tag||poolLabels[q.pool]||''; out.quizScore=q.correct;
+      out.quizQ=it.q; out.quizHasSub=!!it.sub; out.quizSub=it.sub||'';
+      out.quizAnswered=!!q.picked;
+      const correctPick=q.picked===it.a;
+      out.quizOptions=it.o.map(op=>{
+        let bg='var(--cream)',bd='var(--line2)',fg='var(--ink)',anim='none';
+        if(q.picked){ if(op===it.a){bg='var(--sage-soft)';bd='var(--sage)';fg='var(--sage-d)';anim=correctPick&&op===q.picked?'cj-pop .3s ease':'none';}
+          else if(op===q.picked){bg='var(--terra-soft)';bd='var(--terra)';fg='var(--terra-d)';anim='cj-shake .42s ease';}
+          else {fg='var(--ink3)';} }
+        return {key:op,label:op,bg,bd,fg,anim,disabled:!!q.picked,onClick:()=>this.quizPick(op)};
+      });
+      out.quizFbBg=correctPick?'var(--sage-soft)':'var(--terra-soft)';
+      out.quizFbColor=correctPick?'var(--sage-d)':'var(--terra-d)';
+      out.quizFeedback=correctPick?('✓ '+trr.quizCorrect):(trr.quizWrong+' «'+it.a+'»');
+      out.quizHasExplain=!!(it.ex&&it.ex[s.lang]); out.quizExplain=it.ex?(it.ex[s.lang]||''):'';
+      out.quizLinkOn=!!it.link; out.quizLinkHref=it.link||'';
+      const starred=it.word&&s.myWords.some(w=>w.w===it.word.w);
+      out.quizStarLabel=starred?trr.artStarred:trr.artStar;
+      out.onQuizStar=()=>it.word&&this.starWord(it.word);
+      out.quizNextLabel=q.idx+1<q.items.length?trr.quizNext:trr.quizFinish;
+      out.onQuizNext=()=>this.quizNext();
+    }
+    if(out.quizDoneOn){
+      const pct=q.correct/q.items.length;
+      out.quizDoneMsg=pct===1?trr.perfectMsg:pct>=0.7?trr.greatMsg:trr.keepMsg;
+      out.quizDoneScore=q.correct+' / '+q.items.length;
+      out.quizDoneXp=q.correct*q.xpPer;
+      out.quizRetryLabel=q.pool==='examen'?trr.exRetake:trr.quizRetry;
+      out.onQuizRetry=()=>this.startQuiz(q.pool);
+    }
+    out.quizGenOn=(out.quizOn||out.quizDoneOn)&&q&&q.pool!=='articulos';
+    out.quizGenLabel=s.quizBusy?trr.quizGenBusy:trr.quizGenBtn;
+    out.onQuizGen=()=>q&&this.genPoolAI(q.pool);
+    out.quizBusy=s.quizBusy; out.quizGenOpacity=s.quizBusy?0.6:1;
+
+    // ----- vocab -----
+    out.vocTopic=s.vocTopic; out.onVocTopic=e=>this.setState({vocTopic:e.target.value});
+    out.onVocKey=e=>{if(e.key==='Enter'){e.preventDefault();this.genVocab();}};
+    out.onVocGen=()=>this.genVocab(); out.vocBusy=s.vocBusy; out.vocBtnOpacity=s.vocBusy?0.6:1;
+    out.vocMsgOn=!!s.vocMsg; out.vocMsg=s.vocMsg;
+    out.vocResultOn=!!s.vocResult&&!s.vocBusy;
+    if(s.vocResult){ out.vocResultTopic=s.vocResult.topic;
+      out.vocItems=s.vocResult.items.map((it,i)=>({key:i,es:it.es,en:it.en,ej:it.ej,href:'https://www.spanishdict.com/translate/'+encodeURIComponent(it.es.replace(/^(el|la|los|las|un|una)\s+/i,''))}));
+      out.onVocSave=()=>this.saveVocList();
+    }
+    out.vocListsEmpty=s.vocLists.length===0;
+    out.vocListChips=s.vocLists.map((l,i)=>({key:l.topic+i,label:l.topic,count:l.items.length,onOpen:()=>this.setState({vocResult:l,vocMsg:''}),onDel:()=>{const ls=s.vocLists.slice();ls.splice(i,1);this.setState({vocLists:ls},()=>this.save());}}));
+
+    // ----- frases -----
+    out.frSearch=s.frSearch; out.onFrSearch=e=>this.setState({frSearch:e.target.value});
+    const fq=this.norm(s.frSearch);
+    out.frGroups=X.FRASES.map((g,gi)=>{
+      const items=g.items.filter(it=>!fq||this.norm(it.es).includes(fq)||this.norm(it.en).includes(fq));
+      return {key:gi,cat:g.cat[s.lang],items:items.map((it,i)=>({key:i,es:it.es,en:it.en,onCopy:()=>{try{navigator.clipboard.writeText(it.es);}catch(e){} this.showToast(trr.frCopied);}}))};
+    }).filter(g=>g.items.length);
+
+    // ----- sentir / parecer -----
+    out.isSentir=s.tab==='sentir';
+    if(out.isSentir){
+      const sets=this.svSets();
+      const L=s.lang;
+      const exOf=it=>(it.ex&&(it.ex[L]||it.ex.es))||'';
+      const fb=(id,ans,it)=>{ const r=s.svRes[id];
+        return { fbOn:!!r, fbColor:r==='correct'?'var(--sage-d)':'var(--terra-d)',
+          fb: r==='correct' ? ('✓ '+trr.svRight+(exOf(it)?' '+exOf(it):'')) : r==='wrong' ? (trr.svWrongWas+' «'+ans+'»'+(exOf(it)?' — '+exOf(it):'')) : '',
+          bd: r==='correct'?'var(--sage)':r==='wrong'?'var(--terra)':'var(--line2)', disabled:!!r, btnOpacity:r?0.45:1 };
+      };
+      out.svRefRows=(this.X.SENTIR_REF||[]).map((r,i)=>({key:i,v:r.v,use:r.use[L]||r.use.es,ex:r.ex.es,exEn:r.ex.en}));
+      out.svFillGroups=(sets.fill||[]).map(g=>({key:g.key, title:trr[g.titleKey]||'', sub:((g.items||[]).length)+' ×',
+        items:(g.items||[]).map((it,i)=>{ const id=g.key+'-'+i;
+          return Object.assign({key:id, n:i+1, q:it.q, hint:it.hint||'', value:s.svVals[id]||'',
+            onChange:e=>this.svSetVal(id,e.target.value),
+            onKey:e=>{ if(e.key==='Enter'){ e.preventDefault(); this.svCheckItem(id,it.a,it.alt); } },
+            onCheck:()=>this.svCheckItem(id,it.a,it.alt)}, fb(id,it.a,it));
+        })}));
+      out.svMcItems=(sets.mc||[]).map((it,i)=>{ const id='m-'+i; const picked=s.svVals[id]; const r=s.svRes[id];
+        return {key:id, n:i+1, q:it.q,
+          options:it.o.map(op=>{ let bg='var(--card)',bd='var(--line2)',fg='var(--ink)';
+            if(r){ if(this.svNorm(op)===this.svNorm(it.a)){bg='var(--sage-soft)';bd='var(--sage)';fg='var(--sage-d)';}
+              else if(op===picked){bg='var(--terra-soft)';bd='var(--terra)';fg='var(--terra-d)';}
+              else {fg='var(--ink3)';} }
+            return {key:op,label:op,bg,bd,fg,disabled:!!r,onClick:()=>this.svPick(id,op,it.a)}; }),
+          fbOn:!!r, fbColor:r==='correct'?'var(--sage-d)':'var(--terra-d)',
+          fb: r==='correct' ? ('✓ '+trr.svRight+(exOf(it)?' '+exOf(it):'')) : r==='wrong' ? (trr.svWrongWas+' «'+it.a+'»'+(exOf(it)?' — '+exOf(it):'')) : ''};
+      });
+      out.svTransItems=(sets.trans||[]).map((it,i)=>{ const id='t-'+i;
+        return Object.assign({key:id, n:i+1, en:it.en, value:s.svVals[id]||'',
+          onChange:e=>this.svSetVal(id,e.target.value),
+          onKey:e=>{ if(e.key==='Enter'){ e.preventDefault(); this.svCheckItem(id,it.a,it.alt); } },
+          onCheck:()=>this.svCheckItem(id,it.a,it.alt)}, fb(id,it.a,it));
+      });
+      const totalItems=(sets.fill||[]).reduce((n,g)=>n+(g.items||[]).length,0)+(sets.mc||[]).length+(sets.trans||[]).length;
+      const answered=Object.keys(s.svRes).length;
+      const correct=Object.values(s.svRes).filter(v=>v==='correct').length;
+      out.svTotal=totalItems; out.svCorrect=correct; out.svAnswered=answered;
+      out.svPct=totalItems?Math.round(correct/totalItems*100):0;
+      out.onSvReset=()=>this.svReset(); out.onSvGen=()=>this.svGen();
+      out.svBusy=s.svBusy; out.svGenOpacity=s.svBusy?0.6:1; out.svGenLabel=s.svBusy?trr.svGenBusy:trr.svGen;
+      const used=this.svVerbsUsed();
+      out.svVerbChips=[['sentir','sentir'],['sentirse','sentirse'],['parecer','parecer'],['parecerse','parecerse a']].map(([k,label])=>({
+        key:k, label:(used[k]?'✓ ':'')+label,
+        bg:used[k]?'var(--sage-soft)':'var(--cream)', bd:used[k]?'var(--sage)':'var(--line2)', fg:used[k]?'var(--sage-d)':'var(--ink3)'}));
+      out.svChatMsgs=s.svChat.map((m,i)=>({key:i, text:m.content,
+        align:m.role==='user'?'flex-end':'flex-start',
+        bg:m.role==='user'?'var(--solid)':'var(--cream)', fg:m.role==='user'?'#FBF3E8':'var(--ink)',
+        radius:m.role==='user'?'14px 14px 4px 14px':'14px 14px 14px 4px'}));
+      out.svChatIn=s.svChatIn; out.svChatBusy=s.svChatBusy;
+      out.onSvChatIn=e=>this.setState({svChatIn:e.target.value});
+      out.onSvChatKey=e=>{ if(e.key==='Enter'){ e.preventDefault(); this.svChatSend(); } };
+      out.onSvChatSend=()=>this.svChatSend();
+    }
+
+    // ----- topic tabs (verbos de cambio · también/tampoco) -----
+    const topic=(X.TOPICS||{})[s.tab];
+    out.tpOn=!!topic;
+    if(topic){
+      const L=s.lang, K=s.tab, gen=s.tpData[K];
+      const mcList=(gen&&gen.mc&&gen.mc.length)?gen.mc:topic.mc;
+      const fillList=(gen&&gen.fill&&gen.fill.length)?gen.fill:topic.fill;
+      const pick=o=>(o&&(o[L]||o.es))||'';
+      const exOf=it=>(it.ex&&(it.ex[L]||it.ex.es))||'';
+      out.tpTitle=pick(topic.title); out.tpBody=pick(topic.body);
+      out.tpTheory=(topic.theory||[]).map((t,i)=>({key:i, v:t.v, sub:pick(t.sub), color:t.color, bg:t.bg, fg:t.fg,
+        rules:(t.rules||[]).map((r,j)=>({key:j, t:pick(r)}))}));
+      out.tpExtraOn=!!topic.extra;
+      out.tpExtraTitle=topic.extra?pick(topic.extra.title):''; out.tpExtraNote=topic.extra?pick(topic.extra.note):'';
+      out.tpExtraItems=topic.extra?(topic.extra.items||[]).map((e,i)=>({key:i, ex:e.ex, mean:pick(e.mean)})):[];
+      out.tpMcTitle=pick(topic.mcTitle); out.tpFillTitle=pick(topic.fillTitle); out.tpFillNote=pick(topic.fillNote);
+      out.tpMc=mcList.map((it,i)=>{ const id=K+'-m-'+i; const picked=s.svVals[id]; const r=s.svRes[id];
+        return {key:id, n:i+1, q:it.q,
+          options:it.o.map(op=>{ let bg='var(--card)',bd='var(--line2)',fg='var(--ink)';
+            if(r){ if(this.svNorm(op)===this.svNorm(it.a)){bg='var(--sage-soft)';bd='var(--sage)';fg='var(--sage-d)';}
+              else if(op===picked){bg='var(--terra-soft)';bd='var(--terra)';fg='var(--terra-d)';}
+              else {fg='var(--ink3)';} }
+            return {key:op,label:op,bg,bd,fg,disabled:!!r,onClick:()=>this.svPick(id,op,it.a)}; }),
+          fbOn:!!r, fbColor:r==='correct'?'var(--sage-d)':'var(--terra-d)',
+          fb: r==='correct' ? ('✓ '+trr.svRight+(exOf(it)?' '+exOf(it):'')) : r==='wrong' ? (trr.svWrongWas+' «'+it.a+'» — '+exOf(it)) : ''};
+      });
+      out.tpFill=fillList.map((it,i)=>{ const id=K+'-f-'+i; const r=s.svRes[id];
+        return {key:id, n:i+1, q:it.q, hint:it.hint||'', value:s.svVals[id]||'',
+          onChange:e=>this.svSetVal(id,e.target.value),
+          onKey:e=>{ if(e.key==='Enter'){ e.preventDefault(); this.svCheckItem(id,it.a,it.alt); } },
+          onCheck:()=>this.svCheckItem(id,it.a,it.alt),
+          fbOn:!!r, fbColor:r==='correct'?'var(--sage-d)':'var(--terra-d)',
+          fb: r==='correct' ? ('✓ '+trr.svRight+(exOf(it)?' '+exOf(it):'')) : r==='wrong' ? (trr.svWrongWas+' «'+it.a+'» — '+exOf(it)) : '',
+          bd: r==='correct'?'var(--sage)':r==='wrong'?'var(--terra)':'var(--line2)', disabled:!!r, btnOpacity:r?0.45:1};
+      });
+      const tpTotal=mcList.length+fillList.length;
+      const keys=Object.keys(s.svRes).filter(k=>k.indexOf(K+'-')===0);
+      const tpCorrect=keys.filter(k=>s.svRes[k]==='correct').length;
+      out.tpTotal=tpTotal; out.tpAnswered=keys.length; out.tpCorrect=tpCorrect;
+      out.tpPct=tpTotal?Math.round(tpCorrect/tpTotal*100):0;
+      out.tpBusy=s.tpBusy===K;
+      out.tpGenOpacity=out.tpBusy?0.6:1;
+      out.tpGenLabel=out.tpBusy?(trr.svGenBusy||'…'):(trr.svGen||'✦');
+      out.tpGenOn=!!gen; out.tpGenNote=s.lang==='en'?'AI-generated set — press ↺ to clear your answers.':'Set generado por la IA — pulsa ↺ para limpiar tus respuestas.';
+      out.onTpGen=()=>this.tpGen(K);
+      out.onTpReset=()=>this.tpReset(K);
+    }
+
+    // ----- historias con huecos -----
+    out.isHist=s.tab==='historias';
+    if(out.isHist){
+      const L=s.lang, EN=L==='en', T=X.HIST_TENSES||{};
+      const pick=o=>(o&&(o[L]||o.es))||'';
+      const all=this.hsStories(), st=this.hsCurrent();
+      out.hsTitle=EN?'Stories with gaps':'Historias con huecos';
+      out.hsBody=EN?'Read the story and type each verb in the right tense: indicative, imperative or subjunctive. Press Enter to check a gap, or check them all at the end.':'Lee la historia y escribe cada verbo en el tiempo correcto: indicativo, imperativo o subjuntivo. Pulsa Enter para comprobar un hueco, o compruébalos todos al final.';
+      out.hsHowTo=EN?'The verb and person are in brackets. Accents count as a reminder, not as an error.':'Entre paréntesis tienes el verbo y la persona. Los acentos no restan, pero te aviso si faltan.';
+      out.hsCheckAllLabel=EN?'Check all':'Comprobar todo';
+      out.hsBusy=!!s.hsBusy; out.hsGenOpacity=s.hsBusy?0.6:1;
+      out.hsGenLabel=s.hsBusy?(trr.svGenBusy||'…'):(EN?'✦ New story (AI)':'✦ Nueva historia (IA)');
+      out.onHsGen=()=>this.hsGenerate();
+      const progOf=story=>{ const bl=this.hsParse(story.text).filter(p=>p.blank); const ok=bl.filter(b=>s.svRes[this.hsId(story,b)]==='correct').length; return {ok,total:bl.length}; };
+      const cur=Math.min(s.hsIdx,Math.max(0,all.length-1));
+      out.hsChips=all.map((story,i)=>{ const pg=progOf(story); const on=i===cur;
+        return {key:story.id, label:(story.ai?'✦ ':'')+pick(story.title), prog:pg.ok+'/'+pg.total,
+          bg:on?'var(--solid)':'var(--card)', fg:on?'#fff':'var(--ink2)', bd:on?'var(--solid)':'var(--line2)',
+          onClick:()=>this.setState({hsIdx:i})}; });
+      if(st){
+        const parts=this.hsParse(st.text);
+        out.hsStoryTitle=pick(st.title); out.hsStoryFocus=pick(st.focus)||(EN?'mixed tenses':'tiempos mezclados');
+        out.hsParts=parts.map((p,k)=>{
+          if(!p.blank) return {key:'t'+k, isText:true, isBlank:false, text:p.text};
+          const id=this.hsId(st,p), r=s.svRes[id];
+          return {key:id, isText:false, isBlank:true, n:p.i+1, value:s.svVals[id]||'', aria:(EN?'Gap ':'Hueco ')+(p.i+1)+': '+p.h,
+            w:Math.max(84, Math.min(230, p.a.length*11+34)),
+            onChange:e=>this.svSetVal(id,e.target.value),
+            onKey:e=>{ if(e.key==='Enter'){ e.preventDefault(); this.hsCheck(st,p); } },
+            disabled:!!r,
+            bd:r==='correct'?'var(--sage)':r==='wrong'?'var(--terra)':'var(--line2)',
+            bg:r==='correct'?'var(--sage-soft)':r==='wrong'?'var(--terra-soft)':'var(--cream)',
+            fg:r==='correct'?'var(--sage-d)':r==='wrong'?'var(--terra-d)':'var(--ink)',
+            hint:r==='wrong'?('→ '+p.a):('('+p.h+')'),
+            hintColor:r==='wrong'?'var(--sage-d)':'var(--ink3)'};
+        });
+        const blanks=parts.filter(p=>p.blank);
+        const done=blanks.filter(b=>s.svRes[this.hsId(st,b)]);
+        out.hsTotal=blanks.length; out.hsAnswered=done.length;
+        out.hsCorrect=done.filter(b=>s.svRes[this.hsId(st,b)]==='correct').length;
+        out.hsPct=blanks.length?Math.round(out.hsCorrect/blanks.length*100):0;
+        out.hsFbOn=done.length>0;
+        out.hsFbTitle=EN?'Answers and explanations':'Soluciones y explicaciones';
+        out.hsFb=done.map(b=>{ const id=this.hsId(st,b), r=s.svRes[id], tt=T[b.c]||{};
+          const why=[pick(tt.why), b.ex].filter(Boolean).join(' ');
+          return {key:id, n:b.i+1, mark:r==='correct'?'✓':'✗', answer:b.a, tense:pick(tt)||b.c,
+            color:r==='correct'?'var(--sage-d)':'var(--terra-d)',
+            yoursOn:r==='wrong', yours:(EN?'You wrote: ':'Escribiste: ')+(s.svVals[id]||''),
+            accOn:!!s.hsAcc[id], acc:(EN?'⚠ Correct, but watch the accents: ':'⚠ Bien, pero ojo con los acentos: ')+b.a,
+            why}; });
+        out.onHsCheckAll=()=>this.hsCheckAll(st);
+        out.onHsReset=()=>this.hsReset(st);
+      } else {
+        out.hsParts=[]; out.hsFb=[]; out.hsFbOn=false; out.hsTotal=0; out.hsAnswered=0; out.hsCorrect=0; out.hsPct=0;
+        out.hsStoryTitle=''; out.hsStoryFocus=''; out.onHsCheckAll=()=>{}; out.onHsReset=()=>{};
+      }
+    }
+
+    // ----- notebook -----
+    out.nbIsNotes=s.nbTab==='notes'; out.nbIsChat=s.nbTab==='chat';
+    out.onNbTabNotes=()=>this.setState({nbTab:'notes'}); out.onNbTabChat=()=>this.setState({nbTab:'chat'},()=>this.nbScroll());
+    out.nbNotesBg=s.nbTab==='notes'?'var(--solid)':'transparent'; out.nbNotesFg=s.nbTab==='notes'?'#fff':'var(--ink2)';
+    out.nbChatBg=s.nbTab==='chat'?'var(--solid)':'transparent'; out.nbChatFg=s.nbTab==='chat'?'#fff':'var(--ink2)';
+    out.nbNotes=s.nbNotes; out.onNbNotes=e=>this.nbNotesChange(e.target.value);
+    out.nbSavedShow=s.nbSavedShow;
+    const msgs=s.nbMsgs.length?s.nbMsgs:[{role:'assistant',content:trr.nbHello}];
+    out.nbMsgList=msgs.map((m,i)=>({key:i,text:m.content, align:m.role==='user'?'flex-end':'flex-start', bg:m.role==='user'?'linear-gradient(135deg,var(--terra),#E8814B)':'var(--cream2)', fg:m.role==='user'?'#fff':'var(--ink)', radius:m.role==='user'?'14px 14px 4px 14px':'14px 14px 14px 4px'}));
+    out.nbBusy=s.nbBusy; out.nbInput=s.nbInput;
+    out.onNbInput=e=>this.setState({nbInput:e.target.value});
+    out.onNbKey=e=>{if(e.key==='Enter'){e.preventDefault();this.nbSend();}};
+    out.onNbSend=()=>this.nbSend();
+    const nbListening=s.micListening==='nb';
+    out.nbMicIcon=!this.hasSTT()?'🚫':nbListening?'⏺':'🎙'; out.nbMicBd=nbListening?'var(--terra)':'var(--line2)'; out.nbMicBg=nbListening?'var(--terra-soft)':'transparent'; out.nbMicFg=nbListening?'var(--terra-d)':'var(--ink3)';
+    out.onNbMic=()=>{ if(!this.hasSTT())return; this.setState({nbAutoSpeak:true}); this.micListen({idx:'nb'}, (txt)=>this.setState({nbInput:txt}), ()=>{ if(this.state.nbInput.trim())this.nbSend(); }); };
+    out.nbMsgList=out.nbMsgList.map(m=>({...m, showSpeak:m.align==='flex-start', onSpeak:()=>this.speak(m.text.replace(/[*_#`]/g,''))}));
+
+    return out;
+  }
+}
+</script>
+</body>
+</html>
